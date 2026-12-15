@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"nova"
+name = "A_NOVA"
+kind = &"nova"
+cooldown = 6.0
+cost = 30.0
+damage_mult = 1.4
+damage_type = &"cold"
+attack_range = 5.0
+aoe_radius = 5.0
+duration = 0.0

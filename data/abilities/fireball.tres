@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"fireball"
+name = "A_FIREBALL"
+kind = &"projectile"
+cooldown = 1.0
+cost = 20.0
+damage_mult = 2.4
+damage_type = &"fire"
+attack_range = 13.0
+aoe_radius = 2.8
+duration = 0.0

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ClassData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/class_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/abilities/cleave.tres" id="0"]
+[ext_resource type="Resource" path="res://data/abilities/whirl.tres" id="1"]
+[ext_resource type="Resource" path="res://data/abilities/leap.tres" id="2"]
+[ext_resource type="Resource" path="res://data/abilities/slam.tres" id="3"]
+[ext_resource type="Resource" path="res://data/abilities/cry.tres" id="4"]
+
+[resource]
+script = ExtResource("s")
+id = "barbarian"
+name = "C_BARBARIAN"
+max_hp = 170.0
+base_damage = 13.0
+speed = 6.0
+resource_kind = "fury"
+resource_max = 100.0
+resource_regen = -2.0
+resource_on_hit = 7.0
+discipline_max = 0.0
+color = Color(0.69, 0.286, 0.184, 1)
+abilities = [ExtResource("0"), ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")]

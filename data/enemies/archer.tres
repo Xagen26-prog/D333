@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"archer"
+name = "archer"
+max_hp = 28.0
+damage = 6.0
+speed = 3.0
+attack_range = 8.0
+attack_cooldown = 2.2
+ranged = true
+damage_type = &"poison"
+xp = 12
+size = 0.9
+is_boss = false
+color = Color(0.478, 0.604, 0.271, 1)

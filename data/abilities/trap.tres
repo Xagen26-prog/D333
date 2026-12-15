@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"trap"
+name = "A_TRAP"
+kind = &"target_aoe"
+cooldown = 6.0
+cost = 25.0
+damage_mult = 2.8
+damage_type = &"poison"
+attack_range = 9.0
+aoe_radius = 3.5
+duration = 0.7

@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ClassData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/class_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/abilities/bolt.tres" id="0"]
+[ext_resource type="Resource" path="res://data/abilities/fireball.tres" id="1"]
+[ext_resource type="Resource" path="res://data/abilities/nova.tres" id="2"]
+[ext_resource type="Resource" path="res://data/abilities/teleport.tres" id="3"]
+[ext_resource type="Resource" path="res://data/abilities/meteor.tres" id="4"]
+
+[resource]
+script = ExtResource("s")
+id = "wizard"
+name = "C_WIZARD"
+max_hp = 110.0
+base_damage = 11.0
+speed = 5.8
+resource_kind = "mana"
+resource_max = 120.0
+resource_regen = 8.0
+resource_on_hit = 0.0
+discipline_max = 0.0
+color = Color(0.29, 0.373, 0.816, 1)
+abilities = [ExtResource("0"), ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")]

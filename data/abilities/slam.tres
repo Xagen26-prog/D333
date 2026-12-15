@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"slam"
+name = "A_SLAM"
+kind = &"nova"
+cooldown = 4.0
+cost = 25.0
+damage_mult = 2.4
+damage_type = &"fire"
+attack_range = 4.5
+aoe_radius = 4.5
+duration = 0.0

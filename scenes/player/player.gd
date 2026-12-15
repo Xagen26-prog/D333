@@ -1,0 +1,142 @@
+class_name Player
+extends CharacterBody3D
+## Герой: движение, уклонение, зелья, ресурсы. Скиллы выполняет AbilitySystem.
+
+const DODGE_COOLDOWN: float = 2.5
+const POTION_COOLDOWN: float = 8.0
+
+var world: World
+var data: ClassData
+var abilities: AbilitySystem
+var hp: float = 1.0
+var resource: float = 0.0
+var discipline: float = 0.0
+var facing: Vector3 = Vector3(0, 0, -1)
+var dodge_timer: float = 0.0
+var potion_timer: float = 0.0
+var dead: bool = false
+
+var _invulnerable: float = 0.0
+var _dash_time: float = 0.0
+var _dash_velocity: Vector3 = Vector3.ZERO
+var _dash_end: Callable
+var _model: Node3D
+
+
+func _ready() -> void:
+	data = load("res://data/abilities/class_%s.tres" % GameManager.class_id)
+	abilities = AbilitySystem.new(self)
+	collision_layer = 2
+	collision_mask = 1
+	motion_mode = CharacterBody3D.MOTION_MODE_FLOATING
+	var shape := CapsuleShape3D.new()
+	shape.radius = 0.45
+	shape.height = 1.6
+	var collider := CollisionShape3D.new()
+	collider.shape = shape
+	collider.position.y = 0.8
+	add_child(collider)
+	_model = Node3D.new()
+	add_child(_model)
+	_model.add_child(MeshFactory.instance(MeshFactory.capsule(0.45, 1.6), data.color, Vector3(0, 0.8, 0)))
+	_model.add_child(MeshFactory.instance(MeshFactory.box(Vector3(0.14, 0.14, 1.1)), Color("d9d9e0"), Vector3(0.55, 0.9, -0.35)))
+	var light := OmniLight3D.new()
+	light.position.y = 3.0
+	light.omni_range = 11.0
+	light.light_color = Color("ffc98a")
+	add_child(light)
+	hp = max_hp()
+	resource = 0.0 if data.resource_regen < 0.0 else data.resource_max
+	discipline = data.discipline_max
+
+
+func max_hp() -> float:
+	return data.max_hp + (GameManager.level - 1) * 12.0 + GameManager.stat("hp")
+
+
+func roll_damage(mult: float, type: StringName) -> Dictionary:
+	var base: float = data.base_damage + (GameManager.level - 1) * 2.0
+	var crit: float = 0.05 + GameManager.stat("crit") / 100.0
+	return DamageCalculator.roll(base, GameManager.stat("damage"), mult, crit, type)
+
+
+func _physics_process(delta: float) -> void:
+	if dead:
+		return
+	_invulnerable = maxf(_invulnerable - delta, 0.0)
+	dodge_timer = maxf(dodge_timer - delta, 0.0)
+	potion_timer = maxf(potion_timer - delta, 0.0)
+	resource = clampf(resource + (data.resource_regen + GameManager.stat("regen")) * delta, 0.0, data.resource_max)
+	discipline = minf(discipline + delta, data.discipline_max)
+	hp = minf(hp + GameManager.stat("regen") * delta, max_hp())
+
+	# Ввод проецируется на плоскость XZ с учётом поворота камеры на 45°
+	var input: Vector2 = Input.get_vector(&"move_left", &"move_right", &"move_up", &"move_down")
+	var move: Vector3 = Basis(Vector3.UP, PI / 4.0) * Vector3(input.x, 0.0, input.y)
+	var aim: Vector2 = Input.get_vector(&"aim_left", &"aim_right", &"aim_up", &"aim_down")
+	var aim_world: Vector3 = Basis(Vector3.UP, PI / 4.0) * Vector3(aim.x, 0.0, aim.y)
+	if move.length() > 0.1:
+		facing = move.normalized()
+
+	if _dash_time > 0.0:
+		_dash_time -= delta
+		velocity = _dash_velocity
+		if _dash_time <= 0.0 and _dash_end.is_valid():
+			_dash_end.call()
+	else:
+		velocity = move * data.speed * (1.0 + GameManager.stat("speed") / 100.0)
+	move_and_slide()
+	position.y = 0.0
+
+	if Input.is_action_just_pressed(&"dodge") and dodge_timer <= 0.0:
+		dodge_timer = DODGE_COOLDOWN
+		dash(facing * 4.5, 0.2)
+	if Input.is_action_just_pressed(&"potion"):
+		drink_potion()
+
+	if Input.is_action_pressed(&"attack"):
+		abilities.use(0, aim_world)
+	for i: int in range(1, data.abilities.size()):
+		if Input.is_action_just_pressed("skill_%d" % i):
+			abilities.use(i, aim_world)
+	abilities.update(delta, aim_world)
+	_model.rotation.y = atan2(-facing.x, -facing.z) + abilities.spin_angle
+
+
+## Рывок с неуязвимостью.
+func dash(offset: Vector3, time: float, on_end: Callable = Callable()) -> void:
+	_dash_time = time
+	_dash_velocity = offset / time
+	_dash_end = on_end
+	_invulnerable = time + 0.15
+
+
+func take_damage(amount: float, type: StringName) -> void:
+	if dead or _invulnerable > 0.0:
+		return
+	var final: float = DamageCalculator.mitigate(amount, GameManager.stat("armor"))
+	hp -= final
+	EventBus.damage_dealt.emit(global_position + Vector3(0, 2, 0), final, type, true, false)
+	AudioManager.play("hurt")
+	if data.resource_regen < 0.0:
+		resource = minf(resource + 4.0, data.resource_max)
+	if hp <= 0.0:
+		dead = true
+		EventBus.player_died.emit()
+
+
+func drink_potion() -> void:
+	if potion_timer > 0.0 or GameManager.potions <= 0 or hp >= max_hp():
+		return
+	GameManager.potions -= 1
+	potion_timer = POTION_COOLDOWN
+	hp = minf(hp + max_hp() * 0.6, max_hp())
+	AudioManager.play("potion")
+	EventBus.hero_changed.emit()
+
+
+func revive() -> void:
+	dead = false
+	hp = max_hp()
+	_invulnerable = 2.0
+	global_position = world.dungeon.to_world(world.dungeon.rooms[world.dungeon.start_room].get_center())

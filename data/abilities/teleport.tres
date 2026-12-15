@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"teleport"
+name = "A_TELEPORT"
+kind = &"teleport"
+cooldown = 5.0
+cost = 20.0
+damage_mult = 0.0
+damage_type = &"cold"
+attack_range = 8.0
+aoe_radius = 0.0
+duration = 0.0

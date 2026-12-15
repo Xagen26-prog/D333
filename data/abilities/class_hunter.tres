@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="ClassData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/class_data.gd" id="s"]
+[ext_resource type="Resource" path="res://data/abilities/arrow.tres" id="0"]
+[ext_resource type="Resource" path="res://data/abilities/rapid.tres" id="1"]
+[ext_resource type="Resource" path="res://data/abilities/vault.tres" id="2"]
+[ext_resource type="Resource" path="res://data/abilities/multi.tres" id="3"]
+[ext_resource type="Resource" path="res://data/abilities/trap.tres" id="4"]
+
+[resource]
+script = ExtResource("s")
+id = "hunter"
+name = "C_HUNTER"
+max_hp = 120.0
+base_damage = 11.0
+speed = 6.4
+resource_kind = "hatred"
+resource_max = 100.0
+resource_regen = 5.0
+resource_on_hit = 4.0
+discipline_max = 30.0
+color = Color(0.247, 0.561, 0.353, 1)
+abilities = [ExtResource("0"), ExtResource("1"), ExtResource("2"), ExtResource("3"), ExtResource("4")]

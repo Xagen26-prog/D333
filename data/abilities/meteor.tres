@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="AbilityData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/ability_data.gd" id="s"]
+
+[resource]
+script = ExtResource("s")
+id = &"meteor"
+name = "A_METEOR"
+kind = &"target_aoe"
+cooldown = 8.0
+cost = 45.0
+damage_mult = 4.5
+damage_type = &"fire"
+attack_range = 11.0
+aoe_radius = 4.0
+duration = 0.9
