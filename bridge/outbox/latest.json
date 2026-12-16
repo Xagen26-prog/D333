@@ -1,11 +1,22 @@
 {
-  "command_id": "persistent-scene-001",
-  "action": "scene_info",
+  "command_id": "v3-export-test-001",
+  "action": "execute",
   "result": {
     "ok": true,
-    "returncode": 0,
-    "stdout": "ASHEN_SCENE=[{\"name\": \"Camera\", \"type\": \"CAMERA\"}, {\"name\": \"Cube\", \"type\": \"MESH\"}, {\"name\": \"Light\", \"type\": \"LIGHT\"}]",
-    "stderr": ""
+    "result": "BLEND_AND_GLB_EXPORTED",
+    "blender_exit_code": 0
   },
-  "completed_at": 1797447876.7798128
+  "files": [
+    {
+      "name": "ashen_bridge_test_v3.blend",
+      "size": 848288,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_bridge_test_v3.blend"
+    },
+    {
+      "name": "ashen_bridge_test_v3.glb",
+      "size": 1936,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_bridge_test_v3.glb"
+    }
+  ],
+  "completed_at": 1797448796.692604
 }
