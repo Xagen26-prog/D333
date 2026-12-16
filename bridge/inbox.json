@@ -1,4 +1,4 @@
 {
-  "command_id": "persistent-scene-001",
-  "action": "scene_info"
+  "command_id": "idle-v2-001",
+  "action": "idle"
 }
