@@ -93,9 +93,11 @@ def upload_outputs(command):
 
 print("ASHEN COLAB BRIDGE V3 — one-shot mode")
 try:
-    response = requests.get(INBOX, params={"t": str(time.time())}, headers=HEADERS, timeout=30)
+    inbox_api = API + "/bridge/inbox.json"
+    response = requests.get(inbox_api, headers=HEADERS, params={"ref": BRANCH, "cache_bust": str(time.time())}, timeout=30)
     response.raise_for_status()
-    command = response.json()
+    inbox_data = response.json()
+    command = json.loads(base64.b64decode(inbox_data["content"]).decode("utf-8"))
     command_id = str(command.get("command_id", ""))
     action = command.get("action", "idle")
     if not command_id or action == "idle":
