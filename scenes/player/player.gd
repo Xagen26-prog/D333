@@ -117,6 +117,8 @@ func take_damage(amount: float, type: StringName) -> void:
 	if dead or _invulnerable > 0.0:
 		return
 	var final: float = DamageCalculator.mitigate(amount, GameManager.stat("armor"))
+	if _model is HumanoidCharacter:
+		(_model as HumanoidCharacter).play_hurt()
 	hp -= final
 	EventBus.damage_dealt.emit(global_position + Vector3(0, 2, 0), final, type, true, false)
 	AudioManager.play("hurt")
