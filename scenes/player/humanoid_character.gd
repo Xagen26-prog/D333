@@ -130,9 +130,9 @@ func _build_head() -> void:
 		_part(_body, _box(Vector3(0.075, 0.025, 0.025)), Vector3(side * 0.072, 2.205, -0.168), DARK)
 	# Long individual locks visible from the side and rear.
 	for i in range(13):
-		var x := -0.19 + float(i) * 0.032
-		var z := 0.11 + 0.035 * sin(float(i) * 1.7)
-		var length := 0.82 + 0.12 * sin(float(i) * 2.1)
+		var x: float = -0.19 + float(i) * 0.032
+		var z: float = 0.11 + 0.035 * sin(float(i) * 1.7)
+		var length: float = 0.82 + 0.12 * sin(float(i) * 2.1)
 		_part(_body, _capsule(0.035, length), Vector3(x, 1.67 - length * 0.30, z), DARK,
 			Vector3(0.10 * sin(float(i)), 0, 0.12 * cos(float(i))))
 		_part(_body, _sphere(0.036), Vector3(x, 1.67 - length * 0.78, z), LEATHER)
@@ -156,9 +156,9 @@ func _build_fur() -> void:
 	_part(_body, _sphere(0.24), Vector3(-0.43, 1.54, 0.13), FUR_LIGHT, Vector3(0, 0, -0.18), Vector3(1, 1.5, 1.2))
 	_part(_body, _sphere(0.29), Vector3(-0.22, 1.63, 0.23), FUR, Vector3.ZERO, Vector3(1, 1.45, 0.75))
 	for i in range(18):
-		var x := -0.49 + float(i % 6) * 0.095
-		var y := 1.84 - float(i / 6) * 0.22
-		var z := 0.19 + 0.035 * sin(float(i) * 2)
+		var x: float = -0.49 + float(i % 6) * 0.095
+		var y: float = 1.84 - float(i / 6) * 0.22
+		var z: float = 0.19 + 0.035 * sin(float(i) * 2)
 		var fur_color := FUR_LIGHT if i % 3 == 0 else FUR
 		_part(_body, _sphere(0.075), Vector3(x, y, z), fur_color, Vector3(0, 0, 0.12), Vector3(1, 1.35, 0.8))
 	_part(_body, _capsule(0.22, 0.82), Vector3(0.08, 1.25, 0.22), FUR, Vector3(0, 0, -0.08), Vector3(1, 1, 0.65))
@@ -177,12 +177,12 @@ func _build_gear() -> void:
 	_part(_body, _box(Vector3(0.13, 0.13, 0.045)), Vector3(0, 1.16, -0.215), GOLD)
 	_part(_body, _box(Vector3(0.055, 0.07, 0.025)), Vector3(0, 1.16, -0.245), DARK)
 	for side in [-1.0, 0.0, 1.0]:
-		var x := side * 0.19
+		var x: float = side * 0.19
 		_part(_body, _box(Vector3(0.19, 0.48, 0.075)), Vector3(x, 0.88, -0.17), LEATHER_LIGHT, Vector3(0, 0, -side * 0.07))
 		_part(_body, _box(Vector3(0.20, 0.09, 0.09)), Vector3(x, 0.62, -0.18), FUR)
 		_part(_body, _sphere(0.035), Vector3(x, 1.10, -0.225), METAL)
 	for i in range(5):
-		var x := -0.20 + float(i) * 0.10
+		var x: float = -0.20 + float(i) * 0.10
 		_part(_body, _capsule(0.018, 0.22), Vector3(x, 0.78, -0.23), LEATHER)
 		_part(_body, _sphere(0.035), Vector3(x, 0.64, -0.24), GOLD)
 
@@ -221,9 +221,9 @@ func _build_reference_details() -> void:
 		FUR_LIGHT, Vector3(0, 0, 0.05), Vector3(1.25, 1.0, 0.75))
 	# Layered, uneven hide panels hanging from the belt at the front.
 	for i in range(5):
-		var x := -0.25 + float(i) * 0.125
-		var h := 0.48 + 0.10 * float((i + 1) % 3)
-		var y := 0.88 - h * 0.42
+		var x: float = -0.25 + float(i) * 0.125
+		var h: float = 0.48 + 0.10 * float((i + 1) % 3)
+		var y: float = 0.88 - h * 0.42
 		_part(_body, _box(Vector3(0.13, h, 0.055)), Vector3(x, y, -0.235),
 			LEATHER_LIGHT if i % 2 == 0 else LEATHER,
 			Vector3(0, 0, (float(i) - 2.0) * 0.045))
@@ -262,9 +262,9 @@ func _build_reference_details() -> void:
 			Color("#c4b79a"), Vector3(0, 0, side * 0.28))
 	# Necklace and central metal/bone tokens.
 	for i in range(7):
-		var a := PI * 0.15 + float(i) * PI * 0.70 / 6.0
-		var x := 0.17 * cos(a)
-		var y := 1.91 - 0.11 * sin(a)
+		var a: float = PI * 0.15 + float(i) * PI * 0.70 / 6.0
+		var x: float = 0.17 * cos(a)
+		var y: float = 1.91 - 0.11 * sin(a)
 		_part(_body, _sphere(0.027), Vector3(x, y, -0.235), GOLD)
 	_part(_body, _sphere(0.055), Vector3(0.02, 1.78, -0.255),
 		Color("#c4b79a"), Vector3.ZERO, Vector3(0.75, 1.2, 0.5))
