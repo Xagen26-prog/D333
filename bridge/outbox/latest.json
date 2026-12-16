@@ -1,22 +1,22 @@
 {
-  "command_id": "ashen-barbarian-v1-20261216",
+  "command_id": "ashen-barbarian-v2-rig-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "ASHEN_BARBARIAN_V1_CREATED",
+    "result": "ASHEN_BARBARIAN_V2_RIGGED",
     "blender_exit_code": 0
   },
   "files": [
     {
-      "name": "ashen_barbarian_v1.blend",
-      "size": 3293756,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v1.blend"
+      "name": "ashen_barbarian_v2.blend",
+      "size": 4283308,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v2.blend"
     },
     {
-      "name": "ashen_barbarian_v1.glb",
-      "size": 1312328,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v1.glb"
+      "name": "ashen_barbarian_v2.glb",
+      "size": 42780,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v2.glb"
     }
   ],
-  "completed_at": 1797451192.2346067
+  "completed_at": 1797451336.1934001
 }
