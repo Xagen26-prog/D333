@@ -52,4 +52,4 @@ while True:
             print("Completed:", command_id, action, result.get("ok"))
     except Exception as exc:
         print("Bridge warning:", str(exc)[:500])
-    time.sleep(8)
+    time.sleep(2)
