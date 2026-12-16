@@ -36,10 +36,10 @@ func _ready() -> void:
 	collider.shape = shape
 	collider.position.y = 0.8
 	add_child(collider)
-	_model = Node3D.new()
+	_model = HumanoidCharacter.new()
+	_model.position.y = -0.36
+	_model.scale = Vector3.ONE * 0.75
 	add_child(_model)
-	_model.add_child(MeshFactory.instance(MeshFactory.capsule(0.45, 1.6), data.color, Vector3(0, 0.8, 0)))
-	_model.add_child(MeshFactory.instance(MeshFactory.box(Vector3(0.14, 0.14, 1.1)), Color("d9d9e0"), Vector3(0.55, 0.9, -0.35)))
 	var light := OmniLight3D.new()
 	light.position.y = 3.0
 	light.omni_range = 11.0
@@ -100,6 +100,8 @@ func _physics_process(delta: float) -> void:
 		if Input.is_action_just_pressed("skill_%d" % i):
 			abilities.use(i, aim_world)
 	abilities.update(delta, aim_world)
+	if _model is HumanoidCharacter:
+		(_model as HumanoidCharacter).set_motion(move.length())
 	_model.rotation.y = atan2(-facing.x, -facing.z) + abilities.spin_angle
 
 
@@ -122,6 +124,8 @@ func take_damage(amount: float, type: StringName) -> void:
 		resource = minf(resource + 4.0, data.resource_max)
 	if hp <= 0.0:
 		dead = true
+		if _model is HumanoidCharacter:
+			(_model as HumanoidCharacter).set_motion(0.0, true)
 		EventBus.player_died.emit()
 
 
