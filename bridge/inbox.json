@@ -1,5 +1,9 @@
 {
-  "command_id": "v2-export-test-001",
+  "command_id": "v3-export-test-001",
   "action": "execute",
-  "script": "import bpy, os\nos.makedirs(exports, exist_ok=True)\nbpy.ops.wm.save_as_mainfile(filepath=os.path.join(exports, 'ashen_bridge_test.blend'))\nbpy.ops.export_scene.gltf(filepath=os.path.join(exports, 'ashen_bridge_test.glb'), export_format='GLB')\nresult = 'BLEND_AND_GLB_EXPORTED'"
+  "script": "import bpy, os\nos.makedirs(exports, exist_ok=True)\nbpy.ops.wm.save_as_mainfile(filepath=os.path.join(exports, 'ashen_bridge_test_v3.blend'))\nbpy.ops.export_scene.gltf(filepath=os.path.join(exports, 'ashen_bridge_test_v3.glb'), export_format='GLB')\nresult = 'BLEND_AND_GLB_EXPORTED'",
+  "outputs": [
+    "ashen_bridge_test_v3.blend",
+    "ashen_bridge_test_v3.glb"
+  ]
 }
