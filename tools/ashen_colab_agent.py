@@ -48,7 +48,7 @@ print("BLENDER_PID=" + str(blender.pid), flush=True)
 last_id = ""
 while blender.poll() is None:
     try:
-        raw = request(RAW + "ashen_bridge/command.json")
+        raw = request(RAW + "ashen_bridge/command.json?nocache=" + str(time.time_ns()))
         cmd = json.loads(raw)
         rid = str(cmd.get("request_id",""))
         if rid and rid != last_id and cmd.get("action") == "execute":
