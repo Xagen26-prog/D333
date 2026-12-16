@@ -242,10 +242,17 @@ func _process(delta: float) -> void:
 	_right_arm.rotation.x = swing * 0.65 + attack_pose * (1.25 if _attack_kind == &"melee" else 0.55)
 	_left_forearm.rotation.x = -attack_pose * 0.55 + maxf(0.0, swing) * 0.25
 	_right_forearm.rotation.x = -attack_pose * 0.9 + maxf(0.0, -swing) * 0.25
-	_left_arm.rotation.z = hurt_pose * 0.22
-	_right_arm.rotation.z = -hurt_pose * 0.22
+	# Ноги сгибаются поочерёдно, руки компенсируют шаг плечами и локтями.
+	_left_arm.rotation.y = -swing * 0.16
+	_right_arm.rotation.y = swing * 0.16
+	_left_arm.rotation.z = -swing * 0.16 + hurt_pose * 0.22
+	_right_arm.rotation.z = swing * 0.16 - hurt_pose * 0.22
+	# Небольшое дыхание в покое и вертикальная передача веса при ходьбе.
+	var idle_breath: float = sin(_time * 2.4) * (1.0 - _move_amount)
+	_body.scale.y = 1.0 + idle_breath * 0.006
 	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(walk_phase)) * 0.025
-	_body.rotation.z = lerpf(_body.rotation.z, hurt_pose * 0.10, delta * 10.0)
+	var body_sway: float = sin(walk_phase) * _move_amount * 0.035
+	_body.rotation.z = lerpf(_body.rotation.z, body_sway + hurt_pose * 0.10, delta * 10.0)
 
 
 
