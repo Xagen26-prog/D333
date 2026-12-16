@@ -10,6 +10,9 @@ var _right_leg: Node3D
 var _time := 0.0
 var _move_amount := 0.0
 var _dead := false
+var _attack_time: float = 0.0
+var _hurt_time: float = 0.0
+var _attack_kind: StringName = &"melee"
 
 const SKIN := Color("#a96e50")
 const SKIN_LIGHT := Color("#bd8060")
@@ -192,20 +195,36 @@ func set_motion(amount: float, dead := false) -> void:
 	_dead = dead
 
 
+func play_attack(kind: StringName = &"melee") -> void:
+	_attack_kind = kind
+	_attack_time = 1.0
+
+
+func play_hurt() -> void:
+	_hurt_time = 1.0
+
+
 func _process(delta: float) -> void:
 	_time += delta
+	_attack_time = maxf(_attack_time - delta * 3.8, 0.0)
+	_hurt_time = maxf(_hurt_time - delta * 4.5, 0.0)
 	if _body == null:
 		return
 	if _dead:
 		_body.rotation.z = lerpf(_body.rotation.z, -PI * 0.5, delta * 4.0)
 		return
-	var swing := sin(_time * 9.0) * _move_amount * 0.42
+	var walk_phase: float = _time * 9.0
+	var swing: float = sin(walk_phase) * _move_amount * 0.42
+	var attack_pose: float = sin((1.0 - _attack_time) * PI) * _attack_time
+	var hurt_pose: float = sin((1.0 - _hurt_time) * PI) * _hurt_time
 	_left_leg.rotation.x = swing
 	_right_leg.rotation.x = -swing
-	_left_arm.rotation.x = -swing * 0.65
-	_right_arm.rotation.x = swing * 0.65
-	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(_time * 9.0)) * 0.025
-	_body.rotation.z = lerpf(_body.rotation.z, 0.0, delta * 8.0)
+	_left_arm.rotation.x = -swing * 0.65 - attack_pose * 0.95
+	_right_arm.rotation.x = swing * 0.65 + attack_pose * (1.25 if _attack_kind == &"melee" else 0.55)
+	_left_arm.rotation.z = hurt_pose * 0.22
+	_right_arm.rotation.z = -hurt_pose * 0.22
+	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(walk_phase)) * 0.025
+	_body.rotation.z = lerpf(_body.rotation.z, hurt_pose * 0.10, delta * 10.0)
 
 
 
