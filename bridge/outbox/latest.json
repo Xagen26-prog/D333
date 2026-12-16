@@ -1,22 +1,11 @@
 {
-  "command_id": "ashen-barbarian-v4-export-order-fix-20261216",
+  "command_id": "ashen-barbarian-v5-diagnostic-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "ASHEN_BARBARIAN_V4_RIGGED_EXPORT",
+    "result": "{\"diagnostic\": \"ASHEN_BARBARIAN_V4_GLB_VALIDATION\", \"mesh_objects\": 124, \"vertices\": 35906, \"faces\": 39260, \"armatures\": 1, \"bones\": 18, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"frame_range\": [1.0, 25.0]}], \"armature_details\": [{\"name\": \"Ashen Barbarian Rig\", \"bones\": [\"root\", \"pelvis\", \"spine\", \"chest\", \"neck\", \"head\", \"upper_arm.L\", \"forearm.L\", \"hand.L\", \"upper_arm.R\", \"forearm.R\", \"hand.R\", \"thigh.L\", \"shin.L\", \"foot.L\", \"thigh.R\", \"shin.R\", \"foot.R\"], \"has_animation\": true, \"action\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\"}], \"scene_frame_start\": 1, \"scene_frame_end\": 250}",
     "blender_exit_code": 0
   },
-  "files": [
-    {
-      "name": "ashen_barbarian_v4.blend",
-      "size": 4283308,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v4.blend"
-    },
-    {
-      "name": "ashen_barbarian_v4.glb",
-      "size": 2176196,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v4.glb"
-    }
-  ],
-  "completed_at": 1797451482.526976
+  "files": [],
+  "completed_at": 1797451555.5301616
 }
