@@ -232,16 +232,56 @@ func _process(delta: float) -> void:
 		return
 	var walk_phase: float = _time * 9.0
 	var swing: float = sin(walk_phase) * _move_amount * 0.42
-	var attack_pose: float = sin((1.0 - _attack_time) * PI) * _attack_time
+	var attack_progress: float = 1.0 - _attack_time
+	var attack_pose: float = sin(attack_progress * PI) * _attack_time
 	var hurt_pose: float = sin((1.0 - _hurt_time) * PI) * _hurt_time
+	var attack_left: float = 0.0
+	var attack_right: float = 0.0
+	var forearm_left: float = 0.0
+	var forearm_right: float = 0.0
+	var attack_spread: float = 0.0
+	match _attack_kind:
+		&"melee":
+			# Силовой удар: замах правой рукой и резкий вынос предплечья.
+			attack_right = attack_pose * 1.35
+			forearm_right = -attack_pose * 1.05
+			attack_left = -attack_pose * 0.28
+		&"projectile", &"target_aoe":
+			# Прицеливание обеими руками вперёд.
+			attack_left = -attack_pose * 0.62
+			attack_right = attack_pose * 0.72
+			forearm_left = -attack_pose * 0.38
+			forearm_right = -attack_pose * 0.48
+		&"multishot", &"rapid":
+			# Быстрая серия: руки поочерёдно работают в разные стороны.
+			var volley: float = sin(attack_progress * TAU * 2.0)
+			attack_left = attack_pose * (0.65 + volley * 0.35)
+			attack_right = attack_pose * (0.65 - volley * 0.35)
+			forearm_left = -attack_pose * 0.55
+			forearm_right = -attack_pose * 0.55
+		&"spin":
+			# Вращение: локти разведены, руки раскрыты.
+			attack_left = -attack_pose * 0.85
+			attack_right = attack_pose * 0.85
+			attack_spread = attack_pose * 0.9
+		&"nova":
+			# Взрывная способность: руки широко раскрываются.
+			attack_left = -attack_pose * 0.95
+			attack_right = attack_pose * 0.95
+			attack_spread = attack_pose * 0.65
+		_:
+			attack_right = attack_pose * 0.55
+			forearm_right = -attack_pose * 0.35
 	_left_leg.rotation.x = swing
 	_right_leg.rotation.x = -swing
 	_left_shin.rotation.x = maxf(0.0, -swing) * 0.75
 	_right_shin.rotation.x = maxf(0.0, swing) * 0.75
-	_left_arm.rotation.x = -swing * 0.65 - attack_pose * 0.95
-	_right_arm.rotation.x = swing * 0.65 + attack_pose * (1.25 if _attack_kind == &"melee" else 0.55)
-	_left_forearm.rotation.x = -attack_pose * 0.55 + maxf(0.0, swing) * 0.25
-	_right_forearm.rotation.x = -attack_pose * 0.9 + maxf(0.0, -swing) * 0.25
+	_left_arm.rotation.x = -swing * 0.65 + attack_left
+	_right_arm.rotation.x = swing * 0.65 + attack_right
+	_left_forearm.rotation.x = forearm_left + maxf(0.0, swing) * 0.25
+	_right_forearm.rotation.x = forearm_right + maxf(0.0, -swing) * 0.25
+	_left_arm.rotation.z = -attack_spread + hurt_pose * 0.22
+	_right_arm.rotation.z = attack_spread - hurt_pose * 0.22
 	# Ноги сгибаются поочерёдно, руки компенсируют шаг плечами и локтями.
 	_left_arm.rotation.y = -swing * 0.16
 	_right_arm.rotation.y = swing * 0.16
