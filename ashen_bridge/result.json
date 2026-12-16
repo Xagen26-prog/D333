@@ -1,0 +1,8 @@
+{
+  "request_id": "barbarian-v1-20261216-01",
+  "result": {
+    "ok": false,
+    "error": "Traceback (most recent call last):\n  File \"/content/ashen_blender_bridge/blender_server.py\", line 12, in <module>\n    exec(compile(req[\"script\"], \"ashen_job.py\", \"exec\"), ns, ns)\n  File \"ashen_job.py\", line 158, in <module>\nTypeError: bpy_struct: item.attr = val: enum \"BLENDER_EEVEE_NEXT\" not found in ('BLENDER_EEVEE', 'BLENDER_WORKBENCH', 'CYCLES')\n"
+  },
+  "completed_at": 1797450550.5071876
+}
