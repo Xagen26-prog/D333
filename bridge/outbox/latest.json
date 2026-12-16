@@ -1,11 +1,22 @@
 {
-  "command_id": "ashen-barbarian-v7-mesh-weight-motion-audit-20261216",
+  "command_id": "ashen-barbarian-v8-final-glb-cleanup-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V7_FOCUSED_AUDIT\", \"mesh_count\": 124, \"vertex_count\": 37031, \"face_count\": 39260, \"armatures\": [{\"name\": \"Ashen Barbarian Rig\", \"bones\": 18}], \"materials\": [\"01 Warm weathered skin\", \"Ash grey fur\", \"Bone\", \"Brown leather\", \"Dark chestnut hair\", \"Dark worn leather\", \"Deep oxblood cloth\", \"Forged dark steel\", \"Fur light\", \"Hair strand highlights\", \"Old brass\", \"Skin highlights\", \"Steel edge\"], \"problem_meshes\": [{\"name\": \"Icosphere\", \"vertices\": 42, \"armature_modifiers\": 0, \"vertex_groups\": 0, \"weighted_vertices\": 0, \"unweighted_vertices\": 42, \"collections\": [\"glTF_not_exported\"]}], \"all_meshes_have_one_armature_modifier\": false, \"all_vertices_weighted\": false, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}], \"motion_samples\": [{\"frame\": 1, \"mean_displacement\": 0.0, \"changed_mesh_objects\": 0}, {\"frame\": 7, \"mean_displacement\": 0.073828, \"changed_mesh_objects\": 85}, {\"frame\": 13, \"mean_displacement\": 0.148345, \"changed_mesh_objects\": 85}, {\"frame\": 19, \"mean_displacement\": 0.073828, \"changed_mesh_objects\": 85}, {\"frame\": 25, \"mean_displacement\": 0.0, \"changed_mesh_objects\": 0}]}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V8_CLEAN_EXPORT_VALIDATED\", \"removed_objects\": [], \"blend_meshes_before_export\": 123, \"blend_armatures_before_export\": 1, \"blend_meshes_without_armature\": [], \"glb_meshes_after_reimport\": 124, \"glb_armatures_after_reimport\": 1, \"glb_meshes_without_armature\": [\"Icosphere\"], \"glb_vertex_count\": 37031, \"glb_face_count\": 39260, \"glb_size\": 2253372, \"blend_size\": 8036620}",
     "blender_exit_code": 0
   },
-  "files": [],
-  "completed_at": 1797451988.878622
+  "files": [
+    {
+      "name": "ashen_barbarian_v8.blend",
+      "size": 8036620,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v8.blend"
+    },
+    {
+      "name": "ashen_barbarian_v8.glb",
+      "size": 2253372,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v8.glb"
+    }
+  ],
+  "completed_at": 1797452031.5598075
 }
