@@ -7,6 +7,10 @@ var _left_arm: Node3D
 var _right_arm: Node3D
 var _left_leg: Node3D
 var _right_leg: Node3D
+var _left_forearm: Node3D
+var _right_forearm: Node3D
+var _left_shin: Node3D
+var _right_shin: Node3D
 var _time := 0.0
 var _move_amount := 0.0
 var _dead := false
@@ -102,11 +106,18 @@ func _limb(at: Vector3, length: float, radius: float, color: Color) -> Node3D:
 func _build_legs() -> void:
 	_left_leg = _limb(Vector3(-0.19, 0.83, 0), 0.57, 0.145, SKIN)
 	_right_leg = _limb(Vector3(0.19, 0.83, 0), 0.57, 0.145, SKIN)
-	for leg in [_left_leg, _right_leg]:
-		_part(leg, _capsule(0.16, 0.24), Vector3(0, -0.48, 0), LEATHER)
-		_part(leg, _box(Vector3(0.29, 0.13, 0.40)), Vector3(0, -0.57, -0.09), DARK)
-		_part(leg, _capsule(0.18, 0.16), Vector3(0, -0.34, 0), FUR_LIGHT)
-		_part(leg, _cylinder(0.16, 0.045), Vector3(0, -0.40, 0), LEATHER_LIGHT)
+	_left_shin = Node3D.new()
+	_left_shin.position = Vector3(0, -0.34, 0)
+	_left_leg.add_child(_left_shin)
+	_right_shin = Node3D.new()
+	_right_shin.position = Vector3(0, -0.34, 0)
+	_right_leg.add_child(_right_shin)
+	for shin in [_left_shin, _right_shin]:
+		_part(shin, _capsule(0.125, 0.40), Vector3(0, -0.19, 0), SKIN)
+		_part(shin, _capsule(0.16, 0.24), Vector3(0, -0.35, 0), LEATHER)
+		_part(shin, _box(Vector3(0.29, 0.13, 0.40)), Vector3(0, -0.45, -0.09), DARK)
+		_part(shin, _capsule(0.18, 0.16), Vector3(0, -0.08, 0), FUR_LIGHT)
+		_part(shin, _cylinder(0.16, 0.045), Vector3(0, -0.14, 0), LEATHER_LIGHT)
 	_part(_body, _sphere(0.22), Vector3(-0.19, 0.78, -0.005), SKIN, Vector3.ZERO, Vector3(1, 1.45, 0.88))
 	_part(_body, _sphere(0.22), Vector3(0.19, 0.78, -0.005), SKIN, Vector3.ZERO, Vector3(1, 1.45, 0.88))
 
@@ -144,13 +155,19 @@ func _build_head() -> void:
 func _build_arms() -> void:
 	_left_arm = _limb(Vector3(-0.40, 1.72, 0), 0.47, 0.105, SKIN)
 	_right_arm = _limb(Vector3(0.40, 1.72, 0), 0.47, 0.105, SKIN)
-	for arm in [_left_arm, _right_arm]:
-		_part(arm, _capsule(0.125, 0.25), Vector3(0, 0.12, 0), SKIN)
-		_part(arm, _sphere(0.105), Vector3(0, -0.32, 0), SKIN)
-		_part(arm, _capsule(0.14, 0.26), Vector3(0, -0.12, 0), LEATHER)
-		_part(arm, _cylinder(0.145, 0.07), Vector3(0, -0.04, 0), FUR_LIGHT)
-		_part(arm, _cylinder(0.145, 0.055), Vector3(0, -0.23, 0), LEATHER_LIGHT)
-		_part(arm, _box(Vector3(0.20, 0.12, 0.20)), Vector3(0, -0.34, 0), SKIN)
+	_left_forearm = Node3D.new()
+	_left_forearm.position = Vector3(0, -0.23, 0)
+	_left_arm.add_child(_left_forearm)
+	_right_forearm = Node3D.new()
+	_right_forearm.position = Vector3(0, -0.23, 0)
+	_right_arm.add_child(_right_forearm)
+	for forearm in [_left_forearm, _right_forearm]:
+		_part(forearm, _capsule(0.105, 0.34), Vector3(0, -0.14, 0), SKIN)
+		_part(forearm, _sphere(0.105), Vector3(0, -0.31, 0), SKIN)
+		_part(forearm, _capsule(0.14, 0.26), Vector3(0, -0.13, 0), LEATHER)
+		_part(forearm, _cylinder(0.145, 0.07), Vector3(0, -0.02, 0), FUR_LIGHT)
+		_part(forearm, _cylinder(0.145, 0.055), Vector3(0, -0.23, 0), LEATHER_LIGHT)
+		_part(forearm, _box(Vector3(0.20, 0.12, 0.20)), Vector3(0, -0.34, 0), SKIN)
 
 
 func _build_fur() -> void:
@@ -219,8 +236,12 @@ func _process(delta: float) -> void:
 	var hurt_pose: float = sin((1.0 - _hurt_time) * PI) * _hurt_time
 	_left_leg.rotation.x = swing
 	_right_leg.rotation.x = -swing
+	_left_shin.rotation.x = maxf(0.0, -swing) * 0.75
+	_right_shin.rotation.x = maxf(0.0, swing) * 0.75
 	_left_arm.rotation.x = -swing * 0.65 - attack_pose * 0.95
 	_right_arm.rotation.x = swing * 0.65 + attack_pose * (1.25 if _attack_kind == &"melee" else 0.55)
+	_left_forearm.rotation.x = -attack_pose * 0.55 + maxf(0.0, swing) * 0.25
+	_right_forearm.rotation.x = -attack_pose * 0.9 + maxf(0.0, -swing) * 0.25
 	_left_arm.rotation.z = hurt_pose * 0.22
 	_right_arm.rotation.z = -hurt_pose * 0.22
 	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(walk_phase)) * 0.025
@@ -256,20 +277,20 @@ func _build_reference_details() -> void:
 			Vector3(side * 0.28, 1.12, -0.23), LEATHER)
 		_part(_body, _sphere(0.045), Vector3(side * 0.28, 1.12, -0.305), GOLD)
 	# Bracers with raised leather plates and crossed bindings.
-	for arm in [_left_arm, _right_arm]:
-		_part(arm, _capsule(0.15, 0.30), Vector3(0, -0.13, -0.015), LEATHER_LIGHT)
-		_part(arm, _box(Vector3(0.19, 0.22, 0.075)),
+	for forearm in [_left_forearm, _right_forearm]:
+		_part(forearm, _capsule(0.15, 0.30), Vector3(0, -0.13, -0.015), LEATHER_LIGHT)
+		_part(forearm, _box(Vector3(0.19, 0.22, 0.075)),
 			Vector3(0, -0.15, -0.115), LEATHER)
 		for j in range(3):
-			_part(arm, _box(Vector3(0.20, 0.035, 0.09)),
+			_part(forearm, _box(Vector3(0.20, 0.035, 0.09)),
 				Vector3(0, -0.04 - float(j) * 0.10, -0.15), GOLD if j == 1 else LEATHER_LIGHT)
 	# Fur cuffs and layered boot wraps.
-	for leg in [_left_leg, _right_leg]:
-		_part(leg, _sphere(0.17), Vector3(0, -0.39, 0), FUR_LIGHT,
+	for shin in [_left_shin, _right_shin]:
+		_part(shin, _sphere(0.17), Vector3(0, -0.08, 0), FUR_LIGHT,
 			Vector3.ZERO, Vector3(1.15, 0.55, 1.15))
 		for j in range(3):
-			_part(leg, _box(Vector3(0.27, 0.045, 0.30)),
-				Vector3(0, -0.48 - float(j) * 0.075, -0.015), LEATHER_LIGHT,
+			_part(shin, _box(Vector3(0.27, 0.045, 0.30)),
+				Vector3(0, -0.17 - float(j) * 0.075, -0.015), LEATHER_LIGHT,
 				Vector3(0, 0, 0.06 if j % 2 == 0 else -0.06))
 	# Bone/skull trophies on the belt and outer boot; stylized, non-realistic props.
 	_part(_body, _sphere(0.075), Vector3(-0.29, 0.91, -0.285), Color("#c4b79a"),
