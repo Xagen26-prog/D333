@@ -1,11 +1,11 @@
 {
-  "command_id": "speed-test-001",
-  "action": "ping",
+  "command_id": "persistent-scene-001",
+  "action": "scene_info",
   "result": {
     "ok": true,
     "returncode": 0,
-    "stdout": "ASHEN_BRIDGE_PONG\nBLENDER_VERSION=4.0.2",
+    "stdout": "ASHEN_SCENE=[{\"name\": \"Camera\", \"type\": \"CAMERA\"}, {\"name\": \"Cube\", \"type\": \"MESH\"}, {\"name\": \"Light\", \"type\": \"LIGHT\"}]",
     "stderr": ""
   },
-  "completed_at": 1797447708.611798
+  "completed_at": 1797447876.7798128
 }
