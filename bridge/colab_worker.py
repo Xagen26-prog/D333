@@ -14,6 +14,20 @@ WORK = "/content/ashen_blender_bridge"
 EXPORTS = os.path.join(WORK, "exports")
 os.makedirs(EXPORTS, exist_ok=True)
 
+# Stop any leftover persistent Blender process from the previous bridge version.
+old_pid_file = os.path.join(WORK, "blender.pid")
+if os.path.exists(old_pid_file):
+    try:
+        old_pid = int(open(old_pid_file).read().strip())
+        os.kill(old_pid, 9)
+        print("Stopped leftover Blender server:", old_pid)
+    except Exception:
+        pass
+    try:
+        os.remove(old_pid_file)
+    except Exception:
+        pass
+
 def gh_write(path, data, message):
     url = API + "/" + path
     old = requests.get(url, headers=HEADERS, params={"ref": BRANCH}, timeout=30)
