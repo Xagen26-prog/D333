@@ -1,11 +1,17 @@
 {
-  "command_id": "ashen-barbarian-v15-final-qa-20261216",
+  "command_id": "ashen-barbarian-v16-single-animation-export-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V14_FINAL_QA\", \"blend_mesh_count\": 123, \"axe_parts\": [{\"name\": \"Axe blade\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe cutting edge\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe haft\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe haft wrap\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe haft wrap.001\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe haft wrap.002\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe haft wrap.003\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}, {\"name\": \"Axe socket\", \"groups\": [\"hand.R\"], \"only_hand_R\": true}], \"blend_motion\": [{\"frame\": 1, \"changed_meshes\": 0, \"mean_displacement\": 0.0, \"max_displacement\": 0.0}, {\"frame\": 7, \"changed_meshes\": 85, \"mean_displacement\": 0.079841, \"max_displacement\": 0.493511}, {\"frame\": 13, \"changed_meshes\": 85, \"mean_displacement\": 0.158283, \"max_displacement\": 0.977365}, {\"frame\": 19, \"changed_meshes\": 85, \"mean_displacement\": 0.079841, \"max_displacement\": 0.493511}, {\"frame\": 25, \"changed_meshes\": 0, \"mean_displacement\": 0.0, \"max_displacement\": 0.0}], \"glb_mesh_count\": 124, \"glb_armature_count\": 1, \"glb_bones\": 18, \"glb_actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}, {\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig.001\", \"range\": [1.0, 25.0]}], \"glb_motion\": [{\"frame\": 1, \"changed_meshes\": 0, \"total_displacement\": 0.0, \"max_displacement\": 0.0}, {\"frame\": 7, \"changed_meshes\": 85, \"total_displacement\": 2967.68166, \"max_displacement\": 0.493511}, {\"frame\": 13, \"changed_meshes\": 85, \"total_displacement\": 5883.48144, \"max_displacement\": 0.977365}, {\"frame\": 19, \"changed_meshes\": 85, \"total_displacement\": 2967.68166, \"max_displacement\": 0.493511}, {\"frame\": 25, \"changed_meshes\": 0, \"total_displacement\": 0.0, \"max_displacement\": 0.0}], \"glb_size\": 2253372}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V16_SINGLE_ANIMATION_EXPORT\", \"source_actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0], \"users\": 2}], \"source_nla\": [{\"track\": \"Ashen Barbarian RigAction\", \"strip\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"action\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"mute\": true, \"enabled\": false}], \"active_action\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"glb_animation_count\": 1, \"glb_animation_names\": [\"Ashen Barbarian RigAction\"], \"glb_mesh_count\": 123, \"glb_has_icosphere\": false, \"glb_size\": 2253372, \"export_nla_strips\": false}",
     "blender_exit_code": 0
   },
-  "files": [],
-  "completed_at": 1797452368.38414
+  "files": [
+    {
+      "name": "ashen_barbarian_v16.glb",
+      "size": 2253372,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v16.glb"
+    }
+  ],
+  "completed_at": 1797452407.9528584
 }
