@@ -32,6 +32,7 @@ func _ready() -> void:
 	_build_arms()
 	_build_fur()
 	_build_gear()
+	_build_reference_details()
 
 
 func _mat(color: Color) -> StandardMaterial3D:
@@ -205,3 +206,65 @@ func _process(delta: float) -> void:
 	_right_arm.rotation.x = swing * 0.65
 	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(_time * 9.0)) * 0.025
 	_body.rotation.z = lerpf(_body.rotation.z, 0.0, delta * 8.0)
+
+
+
+func _build_reference_details() -> void:
+	# Reference-specific silhouette: asymmetric fur mantle, bare tattooed arms,
+	# layered hide apron, wrapped bracers and small bone ornaments.
+	# Front is -Z; the mantle hangs down the back (+Z).
+	_part(_body, _sphere(0.31), Vector3(-0.34, 1.82, 0.02), FUR_LIGHT,
+		Vector3(0, 0, -0.18), Vector3(1.25, 1.0, 1.18))
+	_part(_body, _capsule(0.25, 1.30), Vector3(-0.31, 1.20, 0.25),
+		FUR, Vector3(0, 0, -0.10), Vector3(1.20, 1.0, 0.82))
+	_part(_body, _capsule(0.21, 1.12), Vector3(0.03, 1.20, 0.28),
+		FUR_LIGHT, Vector3(0, 0, 0.05), Vector3(1.25, 1.0, 0.75))
+	# Layered, uneven hide panels hanging from the belt at the front.
+	for i in range(5):
+		var x := -0.25 + float(i) * 0.125
+		var h := 0.48 + 0.10 * float((i + 1) % 3)
+		var y := 0.88 - h * 0.42
+		_part(_body, _box(Vector3(0.13, h, 0.055)), Vector3(x, y, -0.235),
+			LEATHER_LIGHT if i % 2 == 0 else LEATHER,
+			Vector3(0, 0, (float(i) - 2.0) * 0.045))
+		_part(_body, _box(Vector3(0.135, 0.035, 0.065)),
+			Vector3(x, y + h * 0.35, -0.27), GOLD)
+	# Heavy layered belt, pouches and rope details.
+	_part(_body, _box(Vector3(0.62, 0.18, 0.40)), Vector3(0, 1.14, 0), DARK)
+	_part(_body, _box(Vector3(0.64, 0.09, 0.42)), Vector3(0, 1.22, 0), LEATHER_LIGHT)
+	for side in [-1.0, 1.0]:
+		_part(_body, _box(Vector3(0.17, 0.19, 0.13)),
+			Vector3(side * 0.28, 1.12, -0.23), LEATHER)
+		_part(_body, _sphere(0.045), Vector3(side * 0.28, 1.12, -0.305), GOLD)
+	# Bracers with raised leather plates and crossed bindings.
+	for arm in [_left_arm, _right_arm]:
+		_part(arm, _capsule(0.15, 0.30), Vector3(0, -0.13, -0.015), LEATHER_LIGHT)
+		_part(arm, _box(Vector3(0.19, 0.22, 0.075)),
+			Vector3(0, -0.15, -0.115), LEATHER)
+		for j in range(3):
+			_part(arm, _box(Vector3(0.20, 0.035, 0.09)),
+				Vector3(0, -0.04 - float(j) * 0.10, -0.15), GOLD if j == 1 else LEATHER_LIGHT)
+	# Fur cuffs and layered boot wraps.
+	for leg in [_left_leg, _right_leg]:
+		_part(leg, _sphere(0.17), Vector3(0, -0.39, 0), FUR_LIGHT,
+			Vector3.ZERO, Vector3(1.15, 0.55, 1.15))
+		for j in range(3):
+			_part(leg, _box(Vector3(0.27, 0.045, 0.30)),
+				Vector3(0, -0.48 - float(j) * 0.075, -0.015), LEATHER_LIGHT,
+				Vector3(0, 0, 0.06 if j % 2 == 0 else -0.06))
+	# Bone/skull trophies on the belt and outer boot; stylized, non-realistic props.
+	_part(_body, _sphere(0.075), Vector3(-0.29, 0.91, -0.285), Color("#c4b79a"),
+		Vector3.ZERO, Vector3(0.82, 1.0, 0.55))
+	_part(_body, _sphere(0.052), Vector3(0.31, 0.65, -0.18), Color("#c4b79a"),
+		Vector3.ZERO, Vector3(0.8, 1.0, 0.55))
+	for side in [-1.0, 1.0]:
+		_part(_body, _capsule(0.018, 0.15), Vector3(side * 0.055, 0.82, -0.32),
+			Color("#c4b79a"), Vector3(0, 0, side * 0.28))
+	# Necklace and central metal/bone tokens.
+	for i in range(7):
+		var a := PI * 0.15 + float(i) * PI * 0.70 / 6.0
+		var x := 0.17 * cos(a)
+		var y := 1.91 - 0.11 * sin(a)
+		_part(_body, _sphere(0.027), Vector3(x, y, -0.235), GOLD)
+	_part(_body, _sphere(0.055), Vector3(0.02, 1.78, -0.255),
+		Color("#c4b79a"), Vector3.ZERO, Vector3(0.75, 1.2, 0.5))
