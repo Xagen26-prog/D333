@@ -43,6 +43,9 @@ func _ready() -> void:
 	var model_scene := load("res://model/BSKCNGOSFXDY6QQ63HUQRLVQT.glb") as PackedScene
 	if model_scene != null:
 		_model = model_scene.instantiate() as Node3D
+	if _model != null and not _sanitize_imported_model(_model):
+		_model.free()
+		_model = null
 	if _model == null:
 		_model = HumanoidCharacter.new()
 	if _model is HumanoidCharacter:
@@ -169,3 +172,20 @@ func revive() -> void:
 	hp = max_hp()
 	_invulnerable = 2.0
 	global_position = world.dungeon.to_world(world.dungeon.rooms[world.dungeon.start_room].get_center())
+
+
+## Remove empty imported mesh nodes before the scene enters the renderer.
+## Some source GLB nodes contain no usable surfaces after import.
+func _sanitize_imported_model(node: Node) -> bool:
+	var has_renderable_mesh := false
+	for child: Node in node.get_children():
+		if child is MeshInstance3D:
+			var mesh_instance := child as MeshInstance3D
+			if mesh_instance.mesh == null or mesh_instance.mesh.get_surface_count() == 0:
+				child.free()
+			else:
+				has_renderable_mesh = true
+		else:
+			var child_has_mesh := _sanitize_imported_model(child)
+			has_renderable_mesh = has_renderable_mesh or child_has_mesh
+	return has_renderable_mesh
