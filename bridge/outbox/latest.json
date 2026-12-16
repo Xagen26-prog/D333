@@ -1,11 +1,22 @@
 {
-  "command_id": "ashen-barbarian-v18-deep-animation-weight-audit-20261216",
+  "command_id": "ashen-barbarian-v19-walk-cycle-rebuild-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_V18_DEEP_ANIMATION_WEIGHT_AUDIT\", \"axe_weights\": {\"Axe blade\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 423}, \"Axe cutting edge\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 423}, \"Axe haft\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 438}, \"Axe haft wrap\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 434}, \"Axe haft wrap.001\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 252}, \"Axe haft wrap.002\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 426}, \"Axe haft wrap.003\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 446}, \"Axe socket\": {\"weighted_groups\": {\"hand.R\": 1.0}, \"vertex_count\": 398}}, \"animations\": {\"Ashen_Attack_Ashen Barbarian Rig\": {\"range\": [0.8000000715255737, 16.0], \"sample_frames\": [1, 5, 8, 12, 16], \"changes_vs_start\": [{\"from\": 1, \"to\": 5, \"changed_meshes\": 85, \"total_vertex_displacement\": 8129.5673, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 8, \"changed_meshes\": 85, \"total_vertex_displacement\": 2828.562, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 12, \"changed_meshes\": 85, \"total_vertex_displacement\": 3421.5029, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 16, \"changed_meshes\": 85, \"total_vertex_displacement\": 3520.839, \"axe_changed_meshes\": 8}]}, \"Ashen_Hit_Ashen Barbarian Rig\": {\"range\": [0.8000000715255737, 9.600000381469727], \"sample_frames\": [1, 3, 5, 7, 10], \"changes_vs_start\": [{\"from\": 1, \"to\": 3, \"changed_meshes\": 85, \"total_vertex_displacement\": 3665.1512, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 5, \"changed_meshes\": 85, \"total_vertex_displacement\": 1924.2301, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 7, \"changed_meshes\": 85, \"total_vertex_displacement\": 1576.9561, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 10, \"changed_meshes\": 85, \"total_vertex_displacement\": 591.5002, \"axe_changed_meshes\": 8}]}, \"Ashen_Idle_Ashen Barbarian Rig\": {\"range\": [0.8000000715255737, 38.400001525878906], \"sample_frames\": [1, 10, 20, 29, 38], \"changes_vs_start\": [{\"from\": 1, \"to\": 10, \"changed_meshes\": 90, \"total_vertex_displacement\": 204.6349, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 20, \"changed_meshes\": 90, \"total_vertex_displacement\": 26.9941, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 29, \"changed_meshes\": 90, \"total_vertex_displacement\": 206.8259, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 38, \"changed_meshes\": 90, \"total_vertex_displacement\": 3.2456, \"axe_changed_meshes\": 8}]}, \"Ashen_Run_Ashen Barbarian Rig\": {\"range\": [0.8000000715255737, 20.0], \"sample_frames\": [1, 6, 10, 15, 20], \"changes_vs_start\": [{\"from\": 1, \"to\": 6, \"changed_meshes\": 69, \"total_vertex_displacement\": 10170.4977, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 10, \"changed_meshes\": 69, \"total_vertex_displacement\": 208.3126, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 15, \"changed_meshes\": 69, \"total_vertex_displacement\": 10351.0684, \"axe_changed_meshes\": 8}, {\"from\": 1, \"to\": 20, \"changed_meshes\": 69, \"total_vertex_displacement\": 208.2199, \"axe_changed_meshes\": 8}]}, \"Walk_Ashen Barbarian Rig\": {\"range\": [0.8000000715255737, 20.0], \"sample_frames\": [1, 6, 10, 15, 20], \"changes_vs_start\": [{\"from\": 1, \"to\": 6, \"changed_meshes\": 0, \"total_vertex_displacement\": 0.0, \"axe_changed_meshes\": 0}, {\"from\": 1, \"to\": 10, \"changed_meshes\": 0, \"total_vertex_displacement\": 0.0, \"axe_changed_meshes\": 0}, {\"from\": 1, \"to\": 15, \"changed_meshes\": 0, \"total_vertex_displacement\": 0.0, \"axe_changed_meshes\": 0}, {\"from\": 1, \"to\": 20, \"changed_meshes\": 0, \"total_vertex_displacement\": 0.0, \"axe_changed_meshes\": 0}]}}, \"character_mesh_count\": 123}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V19_WALK_REBUILT\", \"blend_bytes\": 8015132, \"glb_bytes\": 2299828, \"mesh_count\": 123, \"animation_count\": 6, \"animation_names\": [\"Ashen Barbarian RigAction\", \"Ashen_Attack\", \"Ashen_Hit\", \"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Walk\"], \"walk_action_frames\": [1, 7, 13, 19, 25], \"walk_fcurve_count\": 0, \"nla_tracks\": [\"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Attack\", \"Ashen_Hit\", \"Walk\"]}",
     "blender_exit_code": 0
   },
-  "files": [],
-  "completed_at": 1797452812.2972527
+  "files": [
+    {
+      "name": "ashen_barbarian_v19.blend",
+      "size": 8015132,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v19.blend"
+    },
+    {
+      "name": "ashen_barbarian_v19.glb",
+      "size": 2299828,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v19.glb"
+    }
+  ],
+  "completed_at": 1797452882.8805392
 }
