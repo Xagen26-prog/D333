@@ -280,13 +280,11 @@ func _process(delta: float) -> void:
 	_right_arm.rotation.x = swing * 0.65 + attack_right
 	_left_forearm.rotation.x = forearm_left + maxf(0.0, swing) * 0.25
 	_right_forearm.rotation.x = forearm_right + maxf(0.0, -swing) * 0.25
-	_left_arm.rotation.z = -attack_spread + hurt_pose * 0.22
-	_right_arm.rotation.z = attack_spread - hurt_pose * 0.22
-	# Ноги сгибаются поочерёдно, руки компенсируют шаг плечами и локтями.
+	# Разведение рук от атаки складывается с естественным движением при ходьбе.
 	_left_arm.rotation.y = -swing * 0.16
 	_right_arm.rotation.y = swing * 0.16
-	_left_arm.rotation.z = -swing * 0.16 + hurt_pose * 0.22
-	_right_arm.rotation.z = swing * 0.16 - hurt_pose * 0.22
+	_left_arm.rotation.z = -attack_spread - swing * 0.16 + hurt_pose * 0.22
+	_right_arm.rotation.z = attack_spread + swing * 0.16 - hurt_pose * 0.22
 	# Небольшое дыхание в покое и вертикальная передача веса при ходьбе.
 	var idle_breath: float = sin(_time * 2.4) * (1.0 - _move_amount)
 	_body.scale.y = 1.0 + idle_breath * 0.006
