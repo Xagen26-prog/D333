@@ -1,22 +1,11 @@
 {
-  "command_id": "ashen-barbarian-v6-remove-orphan-icosphere-20261216",
+  "command_id": "ashen-barbarian-v7-visual-animation-audit-20261216",
   "action": "execute",
   "result": {
-    "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V6_ORPHAN_REMOVED\", \"removed_icosphere\": true, \"mesh_objects\": 123, \"armatures\": 1, \"bones\": 18, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}], \"scene_range\": [1, 25], \"glb_size\": 2253372, \"blend_size\": 8062644}",
+    "ok": false,
+    "error": "Traceback (most recent call last):\n  File \"/content/ashen_blender_bridge/job.py\", line 4, in <module>\n    exec(compile('import bpy, os, json, traceback\\nexports = \\'/content/ashen_blender_bridge/exports\\'\\nos.makedirs(exports, exist_ok=True)\\nimport bpy, os, json, math\\nurl = \"https://raw.githubusercontent.com/Xagen26-prog/D333/colab-bridge/Exports/ashen_barbarian_v6.glb\"\\nsrc = os.path.join(exports, \"ashen_barbarian_v6_audit_source.glb\")\\nimport urllib.request\\nurllib.request.urlretrieve(url, src)\\nbpy.ops.object.select_all(action=\\'SELECT\\')\\nbpy.ops.object.delete(use_global=False)\\nbpy.ops.import_scene.gltf(filepath=src)\\nscene = bpy.context.scene\\nmeshes = [o for o in scene.objects if o.type == \\'MESH\\']\\narms = [o for o in scene.objects if o.type == \\'ARMATURE\\']\\nverts = sum(len(o.data.vertices) for o in meshes)\\nfaces = sum(len(o.data.polygons) for o in meshes)\\nmats = sorted(set(m.name for o in meshes for m in o.data.materials if m))\\nbbox_pts = [o.matrix_world @ Vector(c) for o in meshes for c in o.bound_box]\\nfrom mathutils import Vector\\nbbmin = [min(v[i] for v in bbox_pts) for i in range(3)] if bbox_pts else [0,0,0]\\nbbmax = [max(v[i] for v in bbox_pts) for i in range(3)] if bbox_pts else [0,0,0]\\nmesh_audit = []\\nfor o in meshes:\\n    arm_mods = [m for m in o.modifiers if m.type == \\'ARMATURE\\']\\n    weighted = sum(1 for v in o.data.vertices if any(g.weight > 0 for g in v.groups))\\n    mesh_audit.append({\"name\":o.name,\"verts\":len(o.data.vertices),\"faces\":len(o.data.polygons),\"armature_modifiers\":len(arm_mods),\"weighted_vertices\":weighted,\"materials\":[m.name for m in o.data.materials if m]})\\naction_audit = []\\nfor a in bpy.data.actions:\\n    action_audit.append({\"name\":a.name,\"frame_range\":[float(a.frame_range.x),float(a.frame_range.y)]})\\nmotion = []\\nif arms:\\n    arm = arms[0]\\n    scene.frame_set(1)\\n    base = {o.name:[(o.matrix_world @ v.co).copy() for v in o.data.vertices] for o in meshes}\\n    for fr in [1,7,13,19,25]:\\n        scene.frame_set(fr)\\n        total = 0.0\\n        count = 0\\n        for o in meshes:\\n            if o.name not in base: continue\\n            deps = bpy.context.evaluated_depsgraph_get()\\n            ev = o.evaluated_get(deps)\\n            me = ev.to_mesh()\\n            for idx,v in enumerate(me.vertices):\\n                if idx < len(base[o.name]):\\n                    total += ((ev.matrix_world @ v.co)-base[o.name][idx]).length\\n                    count += 1\\n            ev.to_mesh_clear()\\n        motion.append({\"frame\":fr,\"mean_vertex_displacement_from_frame1\":round(total/max(count,1),6)})\\n    scene.frame_set(1)\\nresult = json.dumps({\"status\":\"ASHEN_BARBARIAN_V7_AUDIT\",\"mesh_count\":len(meshes),\"vertex_count\":verts,\"face_count\":faces,\"armature_count\":len(arms),\"bones\":sum(len(a.data.bones) for a in arms),\"materials\":mats,\"material_count\":len(mats),\"world_bounds_min\":[round(x,4) for x in bbmin],\"world_bounds_max\":[round(x,4) for x in bbmax],\"mesh_details\":mesh_audit,\"actions\":action_audit,\"motion_samples\":motion},ensure_ascii=False)\\n\\nresult = str(globals().get(\\'result\\', \\'SCRIPT_COMPLETED\\'))\\n', 'ashen_job.py', 'exec'), globals(), globals())\n  File \"ashen_job.py\", line 18, in <module>\nNameError: name 'Vector' is not defined\n",
     "blender_exit_code": 0
   },
-  "files": [
-    {
-      "name": "ashen_barbarian_v6.blend",
-      "size": 8062644,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v6.blend"
-    },
-    {
-      "name": "ashen_barbarian_v6.glb",
-      "size": 2253372,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v6.glb"
-    }
-  ],
-  "completed_at": 1797451882.3996127
+  "files": [],
+  "completed_at": 1797451932.3330786
 }
