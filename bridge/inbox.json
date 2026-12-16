@@ -1,4 +1,4 @@
 {
-  "command_id": "speed-test-001",
-  "action": "ping"
+  "command_id": "persistent-scene-001",
+  "action": "scene_info"
 }
