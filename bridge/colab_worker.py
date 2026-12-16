@@ -10,7 +10,7 @@ if not TOKEN:
 
 API = f"https://api.github.com/repos/{OWNER}/{REPO}/contents"
 RAW = f"https://raw.githubusercontent.com/{OWNER}/{REPO}/{BRANCH}/bridge/inbox.json"
-HEADERS = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28"}
+HEADERS = {"Authorization": f"Bearer {TOKEN}", "Accept": "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28", "Cache-Control": "no-cache"}
 
 def publish_result(payload):
     path = "bridge/outbox/latest.json"
@@ -40,7 +40,7 @@ last_id = None
 print("ASHEN COLAB BRIDGE RUNNING. Keep this cell active.")
 while True:
     try:
-        response = requests.get(RAW, params={"t": str(time.time())}, timeout=30)
+        response = requests.get(RAW, params={"t": str(time.time())}, timeout=10)
         response.raise_for_status()
         command = response.json()
         command_id = str(command.get("command_id", ""))
@@ -52,4 +52,4 @@ while True:
             print("Completed:", command_id, action, result.get("ok"))
     except Exception as exc:
         print("Bridge warning:", str(exc)[:500])
-    time.sleep(2)
+    time.sleep(1)
