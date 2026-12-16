@@ -1,22 +1,11 @@
 {
-  "command_id": "ashen-barbarian-v5-smooth-weights-fix2-20261216",
+  "command_id": "ashen-barbarian-v5-deformation-check-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V5_SMOOTH_WEIGHTS\", \"mesh_objects\": 124, \"vertices\": 35906, \"armatures\": 1, \"bones\": 18, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}], \"scene_range\": [1, 25]}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V5_DEFORMATION_DIAGNOSTICS\", \"mesh_objects\": 124, \"vertices\": 36677, \"bones\": 18, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}], \"weight_stats\": {\"meshes_with_armature_modifier\": 123, \"meshes_with_vertex_groups\": 123, \"max_groups_per_vertex\": 2, \"vertices_with_weights\": 36635, \"weight_sum_min\": 0.9999999701976776, \"weight_sum_max\": 1.0000000298023224}, \"animation_samples\": [{\"frame\": 1, \"average_vertex_displacement_from_frame_1\": 0.0, \"bbox_min\": [-1.0119571685791016, -0.9999999403953552, -1.0], \"bbox_max\": [1.349034309387207, 0.9999999403953552, 2.7300000190734863]}, {\"frame\": 7, \"average_vertex_displacement_from_frame_1\": 0.07348239458799875, \"bbox_min\": [-0.9510578513145447, -0.9999999403953552, -1.0], \"bbox_max\": [1.429999589920044, 0.9999999403953552, 2.7300000190734863]}, {\"frame\": 13, \"average_vertex_displacement_from_frame_1\": 0.14764605448443874, \"bbox_min\": [-0.9510578513145447, -0.9999999403953552, -1.0], \"bbox_max\": [1.47119140625, 0.9999999403953552, 2.7300000190734863]}, {\"frame\": 19, \"average_vertex_displacement_from_frame_1\": 0.07348239458799875, \"bbox_min\": [-0.9510578513145447, -0.9999999403953552, -1.0], \"bbox_max\": [1.429999589920044, 0.9999999403953552, 2.7300000190734863]}, {\"frame\": 25, \"average_vertex_displacement_from_frame_1\": 0.0, \"bbox_min\": [-1.0119571685791016, -0.9999999403953552, -1.0], \"bbox_max\": [1.349034309387207, 0.9999999403953552, 2.7300000190734863]}]}",
     "blender_exit_code": 0
   },
-  "files": [
-    {
-      "name": "ashen_barbarian_v5.blend",
-      "size": 7816716,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v5.blend"
-    },
-    {
-      "name": "ashen_barbarian_v5.glb",
-      "size": 2224892,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v5.glb"
-    }
-  ],
-  "completed_at": 1797451682.1168046
+  "files": [],
+  "completed_at": 1797451742.0747607
 }
