@@ -1,17 +1,11 @@
 {
-  "command_id": "ashen-barbarian-v16-single-animation-export-20261216",
+  "command_id": "ashen-barbarian-v17-glb-reimport-qa-20261216",
   "action": "execute",
   "result": {
-    "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V16_SINGLE_ANIMATION_EXPORT\", \"source_actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0], \"users\": 2}], \"source_nla\": [{\"track\": \"Ashen Barbarian RigAction\", \"strip\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"action\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"mute\": true, \"enabled\": false}], \"active_action\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"glb_animation_count\": 1, \"glb_animation_names\": [\"Ashen Barbarian RigAction\"], \"glb_mesh_count\": 123, \"glb_has_icosphere\": false, \"glb_size\": 2253372, \"export_nla_strips\": false}",
+    "ok": false,
+    "error": "Traceback (most recent call last):\n  File \"/content/ashen_blender_bridge/job.py\", line 4, in <module>\n    exec(compile('import bpy, os, json, traceback\\nexports = \\'/content/ashen_blender_bridge/exports\\'\\nos.makedirs(exports, exist_ok=True)\\nimport bpy, os, json, urllib.request\\nsrc=os.path.join(exports,\"ashen_barbarian_v17.glb\")\\nurllib.request.urlretrieve(\"https://raw.githubusercontent.com/Xagen26-prog/D333/colab-bridge/Exports/ashen_barbarian_v16.glb\",src)\\nbpy.ops.object.select_all(action=\"SELECT\")\\nbpy.ops.object.delete(use_global=False)\\nbpy.ops.import_scene.gltf(filepath=src)\\nscene=bpy.context.scene\\nmeshes=[o for o in bpy.data.objects if o.type==\"MESH\"]\\narms=[o for o in bpy.data.objects if o.type==\"ARMATURE\"]\\nactions=list(bpy.data.actions)\\nif len(arms)!=1: raise Exception(\"Expected exactly one armature\")\\nif len(actions)!=1: raise Exception(\"Expected exactly one action\")\\narm=arms[0]\\nif len(arm.data.bones)!=18: raise Exception(\"Unexpected bone count\")\\nif len(meshes)!=123: raise Exception(\"Unexpected mesh count: \"+str(len(meshes)))\\naxe=[o for o in meshes if \"axe\" in o.name.lower()]\\nif len(axe)!=8: raise Exception(\"Unexpected axe part count\")\\nfor o in axe:\\n    names=sorted({o.vertex_groups[g.group].name for v in o.data.vertices for g in v.groups})\\n    if names!=[\"hand.R\"]: raise Exception(\"Axe group mismatch: \"+o.name+\" \"+str(names))\\nscene.frame_set(1)\\nbpy.context.view_layer.update()\\ndg=bpy.context.evaluated_depsgraph_get()\\nbase={}\\nfor o in meshes:\\n    ev=o.evaluated_get(dg); me=ev.to_mesh()\\n    base[o.name]=[ev.matrix_world @ v.co for v in me.vertices]\\n    ev.to_mesh_clear()\\nsamples=[]\\nfor f in [7,13,19,25]:\\n    scene.frame_set(f); bpy.context.view_layer.update(); dg=bpy.context.evaluated_depsgraph_get()\\n    moved=0; total=0.0; count=0; axe_moved=[]\\n    for o in meshes:\\n        ev=o.evaluated_get(dg); me=ev.to_mesh()\\n        now=[ev.matrix_world @ v.co for v in me.vertices]\\n        ev.to_mesh_clear()\\n        old=base[o.name]\\n        ds=[(a-b).length for a,b in zip(now,old)]\\n        if ds and max(ds)>0.00001: moved+=1\\n        total+=sum(ds); count+=len(ds)\\n        if \"axe\" in o.name.lower(): axe_moved.append({\"name\":o.name,\"max_displacement\":round(max(ds),6) if ds else 0})\\n    samples.append({\"frame\":f,\"moving_meshes\":moved,\"mean_displacement\":round(total/max(1,count),6),\"axe_parts\":axe_moved})\\nresult=json.dumps({\"status\":\"ASHEN_BARBARIAN_V17_GLb_REIMPORT_QA\",\"mesh_count\":len(meshes),\"armature_count\":len(arms),\"bone_count\":len(arm.data.bones),\"actions\":[{\"name\":a.name,\"range\":[a.frame_range[0],a.frame_range[1]]} for a in actions],\"axe_parts\":len(axe),\"axe_weights_all_hand_R\":True,\"motion\":samples,\"glb_size\":os.path.getsize(src)},ensure_ascii=False)\\n\\nresult = str(globals().get(\\'result\\', \\'SCRIPT_COMPLETED\\'))\\n', 'ashen_job.py', 'exec'), globals(), globals())\n  File \"ashen_job.py\", line 18, in <module>\nException: Unexpected mesh count: 124\n",
     "blender_exit_code": 0
   },
-  "files": [
-    {
-      "name": "ashen_barbarian_v16.glb",
-      "size": 2253372,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v16.glb"
-    }
-  ],
-  "completed_at": 1797452407.9528584
+  "files": [],
+  "completed_at": 1797452449.6980996
 }
