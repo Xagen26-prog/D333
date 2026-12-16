@@ -1,43 +1,55 @@
 class_name HumanoidCharacter
 extends Node3D
-## Lightweight procedural fantasy humanoid. No external textures or generated images.
+## Procedural first-pass barbarian built from the four-view reference.
 
 var _body: Node3D
 var _left_arm: Node3D
 var _right_arm: Node3D
 var _left_leg: Node3D
 var _right_leg: Node3D
-var _weapon: Node3D
 var _time := 0.0
 var _move_amount := 0.0
 var _dead := false
 
-const SKIN := Color("#b87955")
-const LEATHER := Color("#39251e")
-const DARK := Color("#211b1b")
-const METAL := Color("#777b80")
-const GOLD := Color("#b58a43")
-const CLOTH := Color("#49352f")
+const SKIN := Color("#a96e50")
+const SKIN_LIGHT := Color("#bd8060")
+const LEATHER := Color("#38251c")
+const LEATHER_LIGHT := Color("#61402b")
+const DARK := Color("#211b19")
+const METAL := Color("#77716a")
+const GOLD := Color("#a77d42")
+const FUR := Color("#514238")
+const FUR_LIGHT := Color("#766354")
+const TATTOO := Color("#342d2a")
 
 
 func _ready() -> void:
-	_build()
+	_body = Node3D.new()
+	add_child(_body)
+	_build_legs()
+	_build_torso()
+	_build_head()
+	_build_arms()
+	_build_fur()
+	_build_gear()
 
 
-func _mat(color: Color, metallic := 0.0, roughness := 0.82) -> StandardMaterial3D:
+func _mat(color: Color) -> StandardMaterial3D:
 	var m := StandardMaterial3D.new()
 	m.albedo_color = color
-	m.metallic = metallic
-	m.roughness = roughness
+	m.metallic = 0.35 if color == METAL or color == GOLD else 0.0
+	m.roughness = 0.88
 	return m
 
 
-func _part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color, rot := Vector3.ZERO) -> MeshInstance3D:
+func _part(parent: Node3D, mesh: Mesh, pos: Vector3, color: Color,
+		rot := Vector3.ZERO, size := Vector3.ONE) -> MeshInstance3D:
 	var n := MeshInstance3D.new()
 	n.mesh = mesh
 	n.position = pos
 	n.rotation = rot
-	n.material_override = _mat(color, 0.0 if color == SKIN or color == CLOTH else 0.35)
+	n.scale = size
+	n.material_override = _mat(color)
 	parent.add_child(n)
 	return n
 
@@ -46,8 +58,17 @@ func _capsule(radius: float, height: float) -> CapsuleMesh:
 	var m := CapsuleMesh.new()
 	m.radius = radius
 	m.height = height
-	m.radial_segments = 12
-	m.rings = 5
+	m.radial_segments = 16
+	m.rings = 8
+	return m
+
+
+func _sphere(radius: float) -> SphereMesh:
+	var m := SphereMesh.new()
+	m.radius = radius
+	m.height = radius * 2.0
+	m.radial_segments = 16
+	m.rings = 10
 	return m
 
 
@@ -57,69 +78,112 @@ func _box(size: Vector3) -> BoxMesh:
 	return m
 
 
-func _sphere(radius: float) -> SphereMesh:
-	var m := SphereMesh.new()
-	m.radius = radius
-	m.height = radius * 2.0
+func _cylinder(radius: float, height: float) -> CylinderMesh:
+	var m := CylinderMesh.new()
+	m.top_radius = radius
+	m.bottom_radius = radius
+	m.height = height
 	m.radial_segments = 16
-	m.rings = 8
 	return m
 
 
-func _build() -> void:
-	_body = Node3D.new()
-	add_child(_body)
-
-	# Legs and heavy boots.
-	_left_leg = _limb(Vector3(-0.19, 0.83, 0.0), 0.43, 0.13, CLOTH)
-	_right_leg = _limb(Vector3(0.19, 0.83, 0.0), 0.43, 0.13, CLOTH)
-	_part(_left_leg, _box(Vector3(0.25, 0.16, 0.38)), Vector3(0, -0.25, -0.09), DARK)
-	_part(_right_leg, _box(Vector3(0.25, 0.16, 0.38)), Vector3(0, -0.25, -0.09), DARK)
-
-	# Broad torso, belt, chest armor and shoulder plates.
-	_part(_body, _capsule(0.29, 0.76), Vector3(0, 1.48, 0), CLOTH)
-	_part(_body, _box(Vector3(0.53, 0.13, 0.34)), Vector3(0, 1.22, 0), LEATHER)
-	_part(_body, _box(Vector3(0.15, 0.16, 0.08)), Vector3(0, 1.22, -0.19), GOLD)
-	_part(_body, _capsule(0.23, 0.43), Vector3(0, 1.62, -0.015), LEATHER)
-	_part(_body, _box(Vector3(0.42, 0.08, 0.08)), Vector3(0, 1.76, -0.20), METAL)
-	_part(_body, _sphere(0.17), Vector3(-0.30, 1.76, 0), METAL)
-	_part(_body, _sphere(0.17), Vector3(0.30, 1.76, 0), METAL)
-
-	# Neck, head, hair and beard.
-	_part(_body, _capsule(0.085, 0.20), Vector3(0, 1.99, 0), SKIN)
-	_part(_body, _sphere(0.19), Vector3(0, 2.18, -0.005), SKIN)
-	_part(_body, _sphere(0.195), Vector3(0, 2.27, 0.045), DARK)
-	_part(_body, _capsule(0.105, 0.22), Vector3(0, 2.08, -0.145), CLOTH)
-	_part(_body, _box(Vector3(0.045, 0.035, 0.025)), Vector3(-0.07, 2.20, -0.177), DARK)
-	_part(_body, _box(Vector3(0.045, 0.035, 0.025)), Vector3(0.07, 2.20, -0.177), DARK)
-
-	# Articulated arms.
-	_left_arm = _limb(Vector3(-0.39, 1.72, 0), 0.43, 0.095, SKIN)
-	_right_arm = _limb(Vector3(0.39, 1.72, 0), 0.43, 0.095, SKIN)
-	_part(_left_arm, _capsule(0.125, 0.25), Vector3(0, 0.13, 0), METAL)
-	_part(_right_arm, _capsule(0.125, 0.25), Vector3(0, 0.13, 0), METAL)
-	_part(_left_arm, _box(Vector3(0.20, 0.12, 0.20)), Vector3(0, -0.28, 0), LEATHER)
-	_part(_right_arm, _box(Vector3(0.20, 0.12, 0.20)), Vector3(0, -0.28, 0), LEATHER)
-
-	# Simple hand-held battle axe silhouette.
-	_weapon = Node3D.new()
-	_weapon.position = Vector3(0, -0.34, -0.02)
-	_right_arm.add_child(_weapon)
-	_part(_weapon, _box(Vector3(0.055, 0.72, 0.055)), Vector3(0, -0.16, 0), LEATHER)
-	_part(_weapon, _box(Vector3(0.34, 0.22, 0.07)), Vector3(0.13, 0.13, 0), METAL)
-	_part(_weapon, _box(Vector3(0.12, 0.30, 0.08)), Vector3(0.24, 0.13, 0), METAL)
-
-	# Small rear cloth panels add a readable silhouette.
-	_part(_body, _box(Vector3(0.18, 0.40, 0.055)), Vector3(-0.13, 0.94, 0.20), CLOTH, Vector3(0, 0, -0.08))
-	_part(_body, _box(Vector3(0.18, 0.40, 0.055)), Vector3(0.13, 0.94, 0.20), CLOTH, Vector3(0, 0, 0.08))
-
-
 func _limb(at: Vector3, length: float, radius: float, color: Color) -> Node3D:
-	var pivot := Node3D.new()
-	pivot.position = at
-	_body.add_child(pivot)
-	_part(pivot, _capsule(radius, length), Vector3(0, -length * 0.42, 0), color)
-	return pivot
+	var p := Node3D.new()
+	p.position = at
+	_body.add_child(p)
+	_part(p, _capsule(radius, length), Vector3(0, -length * 0.42, 0), color)
+	return p
+
+
+func _build_legs() -> void:
+	_left_leg = _limb(Vector3(-0.19, 0.83, 0), 0.57, 0.145, SKIN)
+	_right_leg = _limb(Vector3(0.19, 0.83, 0), 0.57, 0.145, SKIN)
+	for leg in [_left_leg, _right_leg]:
+		_part(leg, _capsule(0.16, 0.24), Vector3(0, -0.48, 0), LEATHER)
+		_part(leg, _box(Vector3(0.29, 0.13, 0.40)), Vector3(0, -0.57, -0.09), DARK)
+		_part(leg, _capsule(0.18, 0.16), Vector3(0, -0.34, 0), FUR_LIGHT)
+		_part(leg, _cylinder(0.16, 0.045), Vector3(0, -0.40, 0), LEATHER_LIGHT)
+	_part(_body, _sphere(0.22), Vector3(-0.19, 0.78, -0.005), SKIN, Vector3.ZERO, Vector3(1, 1.45, 0.88))
+	_part(_body, _sphere(0.22), Vector3(0.19, 0.78, -0.005), SKIN, Vector3.ZERO, Vector3(1, 1.45, 0.88))
+
+
+func _build_torso() -> void:
+	_part(_body, _capsule(0.30, 0.78), Vector3(0, 1.48, 0), SKIN)
+	_part(_body, _sphere(0.20), Vector3(-0.16, 1.67, -0.12), SKIN_LIGHT, Vector3.ZERO, Vector3(1.22, 0.72, 0.60))
+	_part(_body, _sphere(0.20), Vector3(0.16, 1.67, -0.12), SKIN_LIGHT, Vector3.ZERO, Vector3(1.22, 0.72, 0.60))
+	_part(_body, _sphere(0.13), Vector3(-0.12, 1.39, -0.16), SKIN, Vector3.ZERO, Vector3(0.85, 1, 0.55))
+	_part(_body, _sphere(0.13), Vector3(0.12, 1.39, -0.16), SKIN, Vector3.ZERO, Vector3(0.85, 1, 0.55))
+	_part(_body, _capsule(0.10, 0.22), Vector3(0, 1.98, 0), SKIN)
+	for side in [-1.0, 1.0]:
+		_part(_body, _sphere(0.19), Vector3(side * 0.34, 1.76, 0), SKIN, Vector3.ZERO, Vector3(1.25, 0.88, 1))
+		_part(_body, _box(Vector3(0.025, 0.055, 0.19)), Vector3(side * 0.405, 1.78, -0.015), TATTOO, Vector3(0, 0, side * 0.12))
+		_part(_body, _box(Vector3(0.025, 0.035, 0.17)), Vector3(side * 0.405, 1.70, -0.015), TATTOO, Vector3(0, 0, -side * 0.18))
+
+
+func _build_head() -> void:
+	_part(_body, _sphere(0.18), Vector3(0, 2.18, -0.01), SKIN)
+	_part(_body, _sphere(0.19), Vector3(0, 2.27, 0.035), DARK, Vector3.ZERO, Vector3(1.03, 0.72, 1))
+	_part(_body, _capsule(0.105, 0.28), Vector3(0, 2.07, -0.145), DARK)
+	_part(_body, _sphere(0.105), Vector3(0, 2.00, -0.15), DARK, Vector3.ZERO, Vector3(1, 1.25, 0.82))
+	for side in [-1.0, 1.0]:
+		_part(_body, _box(Vector3(0.075, 0.025, 0.025)), Vector3(side * 0.072, 2.205, -0.168), DARK)
+	# Long individual locks visible from the side and rear.
+	for i in range(13):
+		var x := -0.19 + float(i) * 0.032
+		var z := 0.11 + 0.035 * sin(float(i) * 1.7)
+		var length := 0.82 + 0.12 * sin(float(i) * 2.1)
+		_part(_body, _capsule(0.035, length), Vector3(x, 1.67 - length * 0.30, z), DARK,
+			Vector3(0.10 * sin(float(i)), 0, 0.12 * cos(float(i))))
+		_part(_body, _sphere(0.036), Vector3(x, 1.67 - length * 0.78, z), LEATHER)
+
+
+func _build_arms() -> void:
+	_left_arm = _limb(Vector3(-0.40, 1.72, 0), 0.47, 0.105, SKIN)
+	_right_arm = _limb(Vector3(0.40, 1.72, 0), 0.47, 0.105, SKIN)
+	for arm in [_left_arm, _right_arm]:
+		_part(arm, _capsule(0.125, 0.25), Vector3(0, 0.12, 0), SKIN)
+		_part(arm, _sphere(0.105), Vector3(0, -0.32, 0), SKIN)
+		_part(arm, _capsule(0.14, 0.26), Vector3(0, -0.12, 0), LEATHER)
+		_part(arm, _cylinder(0.145, 0.07), Vector3(0, -0.04, 0), FUR_LIGHT)
+		_part(arm, _cylinder(0.145, 0.055), Vector3(0, -0.23, 0), LEATHER_LIGHT)
+		_part(arm, _box(Vector3(0.20, 0.12, 0.20)), Vector3(0, -0.34, 0), SKIN)
+
+
+func _build_fur() -> void:
+	# Large pelt on one shoulder, then a long mantle over the back.
+	_part(_body, _sphere(0.27), Vector3(-0.34, 1.79, 0.08), FUR, Vector3.ZERO, Vector3(1.35, 1, 1.25))
+	_part(_body, _sphere(0.24), Vector3(-0.43, 1.54, 0.13), FUR_LIGHT, Vector3(0, 0, -0.18), Vector3(1, 1.5, 1.2))
+	_part(_body, _sphere(0.29), Vector3(-0.22, 1.63, 0.23), FUR, Vector3.ZERO, Vector3(1, 1.45, 0.75))
+	for i in range(18):
+		var x := -0.49 + float(i % 6) * 0.095
+		var y := 1.84 - float(i / 6) * 0.22
+		var z := 0.19 + 0.035 * sin(float(i) * 2)
+		var fur_color := FUR_LIGHT if i % 3 == 0 else FUR
+		_part(_body, _sphere(0.075), Vector3(x, y, z), fur_color, Vector3(0, 0, 0.12), Vector3(1, 1.35, 0.8))
+	_part(_body, _capsule(0.22, 0.82), Vector3(0.08, 1.25, 0.22), FUR, Vector3(0, 0, -0.08), Vector3(1, 1, 0.65))
+	for i in range(7):
+		_part(_body, _sphere(0.075), Vector3(-0.18 + float(i) * 0.075, 0.94, 0.22), FUR_LIGHT,
+			Vector3(0, 0, 0.12), Vector3(0.9, 1.5, 0.8))
+
+
+func _build_gear() -> void:
+	# Crossed leather straps and a metal shoulder medallion.
+	_part(_body, _box(Vector3(0.075, 0.78, 0.055)), Vector3(-0.10, 1.56, -0.235), LEATHER, Vector3(0, 0, -0.48))
+	_part(_body, _box(Vector3(0.075, 0.78, 0.055)), Vector3(0.10, 1.56, -0.235), LEATHER, Vector3(0, 0, 0.48))
+	_part(_body, _sphere(0.105), Vector3(-0.27, 1.77, -0.20), GOLD, Vector3.ZERO, Vector3(1, 1, 0.28))
+	_part(_body, _sphere(0.075), Vector3(-0.27, 1.77, -0.235), METAL, Vector3.ZERO, Vector3(1, 1, 0.25))
+	_part(_body, _box(Vector3(0.58, 0.14, 0.38)), Vector3(0, 1.16, 0), LEATHER)
+	_part(_body, _box(Vector3(0.13, 0.13, 0.045)), Vector3(0, 1.16, -0.215), GOLD)
+	_part(_body, _box(Vector3(0.055, 0.07, 0.025)), Vector3(0, 1.16, -0.245), DARK)
+	for side in [-1.0, 0.0, 1.0]:
+		var x := side * 0.19
+		_part(_body, _box(Vector3(0.19, 0.48, 0.075)), Vector3(x, 0.88, -0.17), LEATHER_LIGHT, Vector3(0, 0, -side * 0.07))
+		_part(_body, _box(Vector3(0.20, 0.09, 0.09)), Vector3(x, 0.62, -0.18), FUR)
+		_part(_body, _sphere(0.035), Vector3(x, 1.10, -0.225), METAL)
+	for i in range(5):
+		var x := -0.20 + float(i) * 0.10
+		_part(_body, _capsule(0.018, 0.22), Vector3(x, 0.78, -0.23), LEATHER)
+		_part(_body, _sphere(0.035), Vector3(x, 0.64, -0.24), GOLD)
 
 
 func set_motion(amount: float, dead := false) -> void:
@@ -134,10 +198,10 @@ func _process(delta: float) -> void:
 	if _dead:
 		_body.rotation.z = lerpf(_body.rotation.z, -PI * 0.5, delta * 4.0)
 		return
-	var swing := sin(_time * 9.0) * _move_amount * 0.55
+	var swing := sin(_time * 9.0) * _move_amount * 0.42
 	_left_leg.rotation.x = swing
 	_right_leg.rotation.x = -swing
-	_left_arm.rotation.x = -swing * 0.75
-	_right_arm.rotation.x = swing * 0.75
-	_body.position.y = sin(_time * 3.0) * 0.025 + _move_amount * absf(sin(_time * 9.0)) * 0.035
+	_left_arm.rotation.x = -swing * 0.65
+	_right_arm.rotation.x = swing * 0.65
+	_body.position.y = sin(_time * 3.0) * 0.018 + _move_amount * absf(sin(_time * 9.0)) * 0.025
 	_body.rotation.z = lerpf(_body.rotation.z, 0.0, delta * 8.0)
