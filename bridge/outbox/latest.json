@@ -1,11 +1,22 @@
 {
-  "command_id": "ashen-barbarian-v5-icosphere-inspection-20261216",
+  "command_id": "ashen-barbarian-v6-remove-orphan-icosphere-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V5_ICOSPHERE_INSPECTION\", \"found\": true, \"name\": \"Icosphere\", \"vertices\": 42, \"location_world\": [0.0, 0.0, 0.0], \"dimensions_world\": [1.9021157026290894, 1.9999998807907104, 2.0], \"bounds_world_min\": [-0.9510578513145447, -0.9999999403953552, -1.0], \"bounds_world_max\": [0.9510578513145447, 0.9999999403953552, 1.0], \"center_world\": [1.4901161193847656e-08, 0.0, 0.0], \"materials\": [], \"parent\": null, \"collections\": [\"glTF_not_exported\"], \"nearest_bones\": [{\"bone\": \"root\", \"distance\": 1.4901161193847656e-08}, {\"bone\": \"foot.R\", \"distance\": 0.3383760906283992}, {\"bone\": \"foot.L\", \"distance\": 0.33837614017033074}]}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V6_ORPHAN_REMOVED\", \"removed_icosphere\": true, \"mesh_objects\": 123, \"armatures\": 1, \"bones\": 18, \"actions\": [{\"name\": \"Ashen Barbarian RigAction_Ashen Barbarian Rig\", \"range\": [1.0, 25.0]}], \"scene_range\": [1, 25], \"glb_size\": 2253372, \"blend_size\": 8062644}",
     "blender_exit_code": 0
   },
-  "files": [],
-  "completed_at": 1797451845.878918
+  "files": [
+    {
+      "name": "ashen_barbarian_v6.blend",
+      "size": 8062644,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v6.blend"
+    },
+    {
+      "name": "ashen_barbarian_v6.glb",
+      "size": 2253372,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v6.glb"
+    }
+  ],
+  "completed_at": 1797451882.3996127
 }
