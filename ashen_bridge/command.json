@@ -1,5 +1,5 @@
 {
-  "request_id": "barbarian-v27-source-discovery-20261216-r2",
+  "request_id": "barbarian-v27-source-discovery-20261217-r3",
   "action": "execute",
   "script": "import bpy, os, json\nroot=\"/content/ashen_blender_bridge\"\nfound=[]\nfor base, dirs, names in os.walk(root):\n    dirs[:] = [d for d in dirs if d not in [\".git\",\"__pycache__\"]]\n    for name in names:\n        if name.lower().endswith((\".blend\",\".glb\",\".gltf\",\".fbx\")):\n            p=os.path.join(base,name)\n            try:\n                st=os.stat(p)\n                found.append({\"path\":p,\"size\":st.st_size,\"mtime\":st.st_mtime})\n            except Exception:\n                pass\nfound.sort(key=lambda x:x[\"mtime\"], reverse=True)\nscene=bpy.context.scene\nreport={\"status\":\"V27_SOURCE_FILE_DISCOVERY\",\"blender_version\":bpy.app.version_string,\"current_blend\":bpy.data.filepath,\"current_scene\":scene.name,\"current_meshes\":sum(1 for o in scene.objects if o.type==\"MESH\"),\"current_armatures\":sum(1 for o in scene.objects if o.type==\"ARMATURE\"),\"current_actions\":len(bpy.data.actions),\"candidate_files\":found[:100]}\nresult=json.dumps(report,ensure_ascii=False)\n"
 }
