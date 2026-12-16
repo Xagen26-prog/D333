@@ -69,6 +69,8 @@ func _direction(ability: AbilityData, aim: Vector3) -> Vector3:
 
 func _execute(ability: AbilityData, direction: Vector3, aim: Vector3) -> void:
 	var world: World = player.world
+	if player._model is HumanoidCharacter:
+		(player._model as HumanoidCharacter).play_attack(ability.kind)
 	var origin: Vector3 = player.global_position
 	match ability.kind:
 		&"melee":
