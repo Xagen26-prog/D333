@@ -36,9 +36,19 @@ func _ready() -> void:
 	collider.shape = shape
 	collider.position.y = 0.8
 	add_child(collider)
-	_model = HumanoidCharacter.new()
-	_model.position.y = -0.36
-	_model.scale = Vector3.ONE * 0.75
+	# Use the character model stored in res://model. This GLB is a static mesh
+	# (it has no skeleton/animation clips), so keep the gameplay controller separate.
+	var model_scene := load("res://model/BSKCNGOSFXDY6QQ63HUQRLVQT.glb") as PackedScene
+	if model_scene != null:
+		_model = model_scene.instantiate() as Node3D
+	if _model == null:
+		_model = HumanoidCharacter.new()
+	if _model is HumanoidCharacter:
+		_model.position.y = -0.36
+		_model.scale = Vector3.ONE * 0.75
+	else:
+		_model.position.y = 0.0
+		_model.scale = Vector3.ONE * 0.62
 	add_child(_model)
 	var light := OmniLight3D.new()
 	light.position.y = 3.0
