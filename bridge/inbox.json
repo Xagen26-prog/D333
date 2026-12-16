@@ -1,4 +1,4 @@
 {
-  "command_id": "ping-001",
-  "action": "ping"
+  "command_id": "scene-info-001",
+  "action": "scene_info"
 }
