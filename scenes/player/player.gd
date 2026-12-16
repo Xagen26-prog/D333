@@ -21,6 +21,8 @@ var _dash_time: float = 0.0
 var _dash_velocity: Vector3 = Vector3.ZERO
 var _dash_end: Callable
 var _model: Node3D
+var _model_base_y: float = 0.0
+var _model_time: float = 0.0
 
 
 func _ready() -> void:
@@ -47,8 +49,11 @@ func _ready() -> void:
 		_model.position.y = -0.36
 		_model.scale = Vector3.ONE * 0.75
 	else:
-		_model.position.y = 0.0
-		_model.scale = Vector3.ONE * 0.62
+		# The GLB is 3.5 units tall with its origin below the body center.
+		# Fit it to the 1.6-unit player capsule and place its feet on the floor.
+		_model.scale = Vector3.ONE * 0.46
+		_model.position.y = 0.46
+	_model_base_y = _model.position.y
 	add_child(_model)
 	var light := OmniLight3D.new()
 	light.position.y = 3.0
@@ -112,6 +117,14 @@ func _physics_process(delta: float) -> void:
 	abilities.update(delta, aim_world)
 	if _model is HumanoidCharacter:
 		(_model as HumanoidCharacter).set_motion(move.length())
+	else:
+		# The imported GLB has separate static meshes, but no skeleton or clips.
+		# Add restrained idle/walk motion until a rigged animation set is supplied.
+		_model_time += delta
+		var moving := move.length() > 0.1
+		var bob_speed := 10.0 if moving else 2.4
+		var bob_height := 0.035 if moving else 0.012
+		_model.position.y = _model_base_y + sin(_model_time * bob_speed) * bob_height
 	_model.rotation.y = atan2(-facing.x, -facing.z) + abilities.spin_angle
 
 
