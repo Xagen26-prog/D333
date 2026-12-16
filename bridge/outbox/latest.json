@@ -1,22 +1,22 @@
 {
-  "command_id": "ashen-barbarian-v19-walk-cycle-rebuild-20261216",
+  "command_id": "ashen-barbarian-v20-walk-action-fix-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"ASHEN_BARBARIAN_V19_WALK_REBUILT\", \"blend_bytes\": 8015132, \"glb_bytes\": 2299828, \"mesh_count\": 123, \"animation_count\": 6, \"animation_names\": [\"Ashen Barbarian RigAction\", \"Ashen_Attack\", \"Ashen_Hit\", \"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Walk\"], \"walk_action_frames\": [1, 7, 13, 19, 25], \"walk_fcurve_count\": 0, \"nla_tracks\": [\"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Attack\", \"Ashen_Hit\", \"Walk\"]}",
+    "result": "{\"status\": \"ASHEN_BARBARIAN_V20_WALK_ACTION_FIXED\", \"walk_fcurves\": 57, \"walk_keyframes\": 177, \"blend_bytes\": 8054024, \"glb_bytes\": 2286524, \"mesh_count\": 123, \"animation_count\": 5, \"animation_names\": [\"Ashen_Attack\", \"Ashen_Hit\", \"Ashen_Idle\", \"Ashen_Run\", \"Walk\"], \"nla_tracks\": [\"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Attack\", \"Ashen_Hit\", \"Walk\"]}",
     "blender_exit_code": 0
   },
   "files": [
     {
-      "name": "ashen_barbarian_v19.blend",
-      "size": 8015132,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v19.blend"
+      "name": "ashen_barbarian_v20.blend",
+      "size": 8054024,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v20.blend"
     },
     {
-      "name": "ashen_barbarian_v19.glb",
-      "size": 2299828,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v19.glb"
+      "name": "ashen_barbarian_v20.glb",
+      "size": 2286524,
+      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v20.glb"
     }
   ],
-  "completed_at": 1797452882.8805392
+  "completed_at": 1797452957.6575787
 }
