@@ -1,22 +1,11 @@
 {
-  "command_id": "ashen-barbarian-v26-silhouette-refinement-20261216",
+  "command_id": "ashen-barbarian-v27-v26-release-qa-20261216",
   "action": "execute",
   "result": {
     "ok": true,
-    "result": "{\"status\": \"V26_SILHOUETTE_REFINEMENT_EXPORTED\", \"mesh_count\": 123, \"refined_parts\": [\"Abdomen\", \"Beard main\", \"Chest left\", \"Chest right\", \"Forearm L\", \"Forearm R\", \"Fur mantle\", \"Head\", \"Jaw\", \"Left iron pauldron\", \"Lower leg L\", \"Lower leg R\", \"Shoulder L\", \"Shoulder R\", \"Thigh L\", \"Thigh R\", \"Torso muscular\", \"Upper arm L\", \"Upper arm R\"], \"refined_count\": 19, \"armature\": \"Ashen Barbarian Rig\", \"bone_count\": 18, \"actions\": [\"Ashen_Attack\", \"Ashen_Hit\", \"Ashen_Idle\", \"Ashen_Run\", \"Ashen_Walk_V20\"], \"blend_bytes\": 8068656, \"glb_bytes\": 2286536}",
+    "result": "{\"status\": \"V27_V26_RELEASE_QA\", \"blend_mesh_count\": 123, \"armature_count\": 1, \"bone_count\": 18, \"action_count\": 5, \"actions\": [{\"name\": \"Ashen_Attack\", \"fcurves\": 54, \"keyframes\": 270}, {\"name\": \"Ashen_Hit\", \"fcurves\": 54, \"keyframes\": 216}, {\"name\": \"Ashen_Idle\", \"fcurves\": 54, \"keyframes\": 270}, {\"name\": \"Ashen_Run\", \"fcurves\": 54, \"keyframes\": 270}, {\"name\": \"Ashen_Walk_V20\", \"fcurves\": 57, \"keyframes\": 177}], \"axe_parts\": 8, \"axe_weights\": [{\"name\": \"Axe blade\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe cutting edge\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe haft\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe haft wrap\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe haft wrap.001\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe haft wrap.002\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe haft wrap.003\", \"hand_R_percent\": 100.0}, {\"name\": \"Axe socket\", \"hand_R_percent\": 100.0}], \"glb_mesh_count\": 123, \"glb_animation_count\": 5, \"glb_animations\": [\"Ashen_Attack\", \"Ashen_Hit\", \"Ashen_Idle\", \"Ashen_Run\", \"Walk\"], \"glb_material_count\": 13, \"glb_size\": 2286536}",
     "blender_exit_code": 0
   },
-  "files": [
-    {
-      "name": "ashen_barbarian_v26.blend",
-      "size": 8068656,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v26.blend"
-    },
-    {
-      "name": "ashen_barbarian_v26.glb",
-      "size": 2286536,
-      "url": "https://github.com/Xagen26-prog/D333/blob/colab-bridge/Exports/ashen_barbarian_v26.glb"
-    }
-  ],
-  "completed_at": 1797453776.2336562
+  "files": [],
+  "completed_at": 1797453903.1083784
 }
